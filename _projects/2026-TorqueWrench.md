@@ -3,6 +3,9 @@ layout: project
 title: Torque Wrench Design
 description: Design of a 3/8" drive, 600 in-lbf horizontally indicating torque wrench using hand calculations, CAD, and FEA (MAE 3270).
 permalink: /projects/torque-wrench/
+image: /assets/images/TorqueWrench/render.png
+image_fit: contain
+image_bg: "#b2b2b2"
 hide_header_image: true
 technologies: [Python (NumPy), Ansys Granta, Mechanics of Materials]
 ---

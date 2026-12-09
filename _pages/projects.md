@@ -149,7 +149,7 @@ excerpt_separator: ""
         {% unless project.current == true %}
           <div class="gallery-item">
             <a href="{{ project.url | relative_url }}">
-              {% if project.image %}<img src="{{ project.image | relative_url }}" alt="{{ project.title }}" />{% endif %}
+              {% if project.image %}<img src="{{ project.image | relative_url }}" alt="{{ project.title }}"{% if project.image_fit %} style="object-fit: {{ project.image_fit }}; background: {{ project.image_bg | default: '#fff' }};"{% endif %} />{% endif %}
               <p>{{ project.title }}</p>
             </a>
           </div>

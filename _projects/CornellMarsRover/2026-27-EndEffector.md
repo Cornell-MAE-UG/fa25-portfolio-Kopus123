@@ -5,29 +5,14 @@ description: Redesign, prototyping, and hardware validation for the 6-DOF arm en
 permalink: /projects/cmr-end-effector/
 status: current
 image: /assets/images/EndEffector/EndEffector.jpg
-technologies: [Autodesk Fusion 360, Autodesk Inventor & Vault, Ansys Mechancial (FEA), Silicone Molding, 3D Printing (Bambu Lab Studio), Arduino]
+technologies: [Autodesk Fusion 360, Autodesk Inventor & Vault, Ansys Mechanical (FEA), Silicone Molding, 3D Printing (Bambu Lab Studio), Arduino]
 current: true
+cover: true
 ---
 
 <div style="clear: both;"></div>
 
-<style>
-  /* Center title */
-  h1 {
-    text-align: center;
-    margin-bottom: 25px;
-  }
-
-  /* Scope main content images specifically so modals are never touched */
-  .container img:not(.modal-content),
-  .post-content img:not(#modalImg) {
-    display: block;
-    margin: 0 auto 40px auto;
-    max-width: 600px;
-    width: 100%;
-    height: auto;
-  }
-</style>
+<p class="page-hint"><em>Note: This page will be updated soon with the latest progress on the End Effector.</em></p>
 
 <div class="summary-box">
   <h4>At a Glance</h4>
@@ -35,7 +20,7 @@ current: true
     <li><strong>Problem:</strong> last year's end effector had a key clicker that broke, grippers too soft for heavy objects, and parts that failed on impact</li>
     <li><strong>What I did:</strong> redesigned the grippers (skeleton-reinforced molded silicone), added laser aiming mounts and claw hard stops, designed the new motor interface, and evaluated key-clicker concepts down to a linear actuator</li>
     <li><strong>Result:</strong> the prototype picks up a 5.94 kg cache (above the 5 kg competition limit), plus a mallet, hammer, and power tool</li>
-    <li><strong>Status:</strong> starting a major redesign for serviceability so any part can be reached without tearing down the whole EE, alongside finishing CAD (actuator mount, top plate, TOF sensor) and testing on the arm</li>
+    <li><strong>Status:</strong> about to manufacture the End Effector</li>
   </ul>
   <div class="summary-stats">
     <span><strong>5.94 kg</strong> cache lifted (5 kg required)</span>
@@ -45,8 +30,8 @@ current: true
   </div>
 </div>
 
-<div style="text-align: center; padding-bottom: 10px">
-  <em>Click images to enlarge · click the red headings to expand details</em>
+<div class="page-hint">
+  <em>Click images to enlarge · click the teal headings to expand details</em>
 </div>
 
 ### 0. Project Requirements
@@ -62,6 +47,8 @@ current: true
 </ul>
 </details>
 
+---
+
 ### 1. Problems with Last Year's End Effector
 <p>I started the year by listing what went wrong with last year's design and brainstorming solutions for each:</p>
 <ul>
@@ -71,6 +58,8 @@ current: true
 <li><strong>The hook was too close</strong> to the end effector to pick anything up</li>
 <li><strong>The rack and pinion meshed poorly</strong>, likely because the rack was imperial while the rest of the assembly was metric</li>
 </ul>
+
+---
 
 ### 2. Key Engineering Features & Mechanisms
 <ul>
@@ -84,15 +73,15 @@ current: true
 <div class="row mt-3 mb-5 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/EndEffector/ClickerStowed.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #2e3440; display: block; cursor: zoom-in;" alt="End Effector CAD">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">End Effector CAD (shown with the since-scrapped folding key clicker)</p>
+    <p class="fig-caption">End Effector CAD (shown with the since-scrapped folding key clicker)</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/RP.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; display: block; cursor: zoom-in;" alt="Rack and Pinion CAD">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Rack and Pinion (CAD)</p>
+      <img src="{{ '/assets/images/EndEffector/RP.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: var(--card); display: block; cursor: zoom-in;" alt="Rack and Pinion CAD">
+    <p class="fig-caption">Rack and Pinion (CAD)</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center" style = "">
       <img src="{{ '/assets/images/EndEffector/RealRP.jpg' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Rack and Pinion">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Rack and Pinion Mechanism</p>
+    <p class="fig-caption">Rack and Pinion Mechanism</p>
   </div>
 </div>
 
@@ -115,16 +104,16 @@ current: true
 
 <div class="row mt-3 mb-5 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/Claws.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; display: block; cursor: zoom-in;" alt="Skeleton grippers CAD">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Gripper skeletons (gray) inside the claws</p>
+      <img src="{{ '/assets/images/EndEffector/Claws.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: var(--card); display: block; cursor: zoom-in;" alt="Skeleton grippers CAD">
+    <p class="fig-caption">Gripper skeletons (gray) inside the claws</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/EndEffector/RealClaws.jpg' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Silicone grippers">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Silicone Grippers with 3D Printed Skeleton</p>
+    <p class="fig-caption">Silicone Grippers with 3D Printed Skeleton</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/GripperCloseup.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; display: block; cursor: zoom-in;" alt="Molded silicone gripper on the claw">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Molded silicone gripper on the claw</p>
+      <img src="{{ '/assets/images/EndEffector/GripperCloseup.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: var(--card); display: block; cursor: zoom-in;" alt="Molded silicone gripper on the claw">
+    <p class="fig-caption">Molded silicone gripper on the claw</p>
   </div>
 </div>
 
@@ -150,19 +139,19 @@ current: true
 <div class="row mt-3 mb-5 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/EndEffector/LaserMounts.jpg' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Laser mounts">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">First-generation laser mounts</p>
+    <p class="fig-caption">First-generation laser mounts</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/LaserBeamCAD.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; display: block; cursor: zoom-in;" alt="Internal laser mount (CAD, top-down)">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Internal laser mount (CAD)</p>
+      <img src="{{ '/assets/images/EndEffector/LaserBeamCAD.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #373f4d; display: block; cursor: zoom-in;" alt="Internal laser mount (CAD, top-down)">
+    <p class="fig-caption">Internal laser mount (CAD)</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/LaserBeamReal.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; display: block; cursor: zoom-in;" alt="Internal laser mount installed on the servo mount">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Internal laser mount installed on the servo mount</p>
+      <img src="{{ '/assets/images/EndEffector/LaserBeamReal.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: var(--card); display: block; cursor: zoom-in;" alt="Internal laser mount installed on the servo mount">
+    <p class="fig-caption">Internal laser mount installed on the servo mount</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/LasersOn.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; display: block; cursor: zoom-in;" alt="Lasers converging near the claw tips">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Lasers converging near the claw tips</p>
+      <img src="{{ '/assets/images/EndEffector/LasersOn.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: var(--card); display: block; cursor: zoom-in;" alt="Lasers converging near the claw tips">
+    <p class="fig-caption">Lasers converging near the claw tips</p>
   </div>
 </div>
 
@@ -172,8 +161,8 @@ current: true
 <p>After evaluating three concepts, I selected an Actuonix L16 linear actuator (50 mm stroke) on a sheet-metal side mount for autonomous typing. It's simple and rigid, and the arm keeps all its DOF.</p>
 <div class="row mt-3 mb-5 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/LAMount.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; display: block; cursor: zoom-in;" alt="Linear actuator on the side of the EE (earlier printed-bracket version)">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Linear actuator on the side of the EE (earlier printed-bracket version)</p>
+      <img src="{{ '/assets/images/EndEffector/LAMount.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #323947; display: block; cursor: zoom-in;" alt="Linear actuator on the side of the EE (earlier printed-bracket version)">
+    <p class="fig-caption">Linear actuator on the side of the EE (earlier printed-bracket version)</p>
   </div>
 </div>
 <details class="deep-dive">
@@ -191,12 +180,12 @@ current: true
 </ul>
 <div class="row mt-3 mb-5 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/ClickerExtended.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; display: block; cursor: zoom-in;" alt="Folding clicker extended (bars collinear)">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Folding clicker extended (bars collinear)</p>
+      <img src="{{ '/assets/images/EndEffector/ClickerExtended.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #2e3440; display: block; cursor: zoom-in;" alt="Folding clicker extended (bars collinear)">
+    <p class="fig-caption">Folding clicker extended (bars collinear)</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/ClickerStowed.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #fff; display: block; cursor: zoom-in;" alt="Folding clicker partially folded">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Folding clicker partially folded</p>
+      <img src="{{ '/assets/images/EndEffector/ClickerStowed.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #2e3440; display: block; cursor: zoom-in;" alt="Folding clicker partially folded">
+    <p class="fig-caption">Folding clicker partially folded</p>
   </div>
 </div>
 <p><strong>Decision:</strong> I scrapped the folding clicker as too complicated for little real benefit, in favor of the linear actuator. Its mount was first CAD'd as a printed bracket and has since been redesigned as a sheet-metal part.</p>
@@ -225,35 +214,26 @@ current: true
 
 <div class="row mt-3 mb-5 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/test1-3.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">High deformation can be seen</p>
+      <img src="{{ '/assets/images/EndEffector/test1-3.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="High deformation can be seen">
+    <p class="fig-caption">High deformation can be seen</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/test1-4.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Mallet Picked up at End</p>
+      <img src="{{ '/assets/images/EndEffector/test1-4.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Mallet Picked up at End">
+    <p class="fig-caption">Mallet Picked up at End</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/test1-7.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Power Tool</p>
+      <img src="{{ '/assets/images/EndEffector/test1-7.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Power Tool">
+    <p class="fig-caption">Power Tool</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/EndEffector/test1-8.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Hammer Picked up at End</p>
+      <img src="{{ '/assets/images/EndEffector/test1-8.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Hammer Picked up at End">
+    <p class="fig-caption">Hammer Picked up at End</p>
   </div>
 </div>
 
 ---
 
 ### 7. Design Reviews & Next Steps
-<div class="summary-box">
-  <h4>Upcoming: Serviceability Redesign</h4>
-  <p style="margin: 0 0 10px 0;">In the current EE, nearly every component attaches to another, so servicing one part means removing many others. The next major revision restructures the EE so components can be reached and replaced independently.</p>
-  <ul>
-    <li>Rework how subassemblies mount to each other so each one can come off on its own</li>
-    <li>Expect significant changes throughout the EE, not just to individual parts</li>
-    <li>Keep the proven features (skeleton grippers, rack and pinion, laser/TOF aiming) while making them faster to service</li>
-  </ul>
-</div>
 <ul>
 <li><strong>CDR feedback:</strong> a time-of-flight (TOF) sensor would likely work better than lasers for precise grasping, since it reports back actual distance (good for the new key insert task). Extrapolating distance from lasers is much more difficult. I plan to switch to a TOF sensor.</li>
 <li>Finish the EE CAD (sheet-metal linear actuator mount, redesigned top plate with laser holes, CubeMars interface plate), then test the EE extensively on the arm</li>
@@ -262,9 +242,3 @@ current: true
 <li>Continue rapid prototyping by 3D printing so testing, rather than analysis alone, confirms function</li>
 <li>Related: I also designed and prototyped a <a href="{{ '/projects/cmr-diff-wrist/' | relative_url }}">roller-crown differential wrist</a> for the arm</li>
 </ul>
-
-<div id="imageModal" class="modal">
-  <span class="close-btn">&times;</span>
-  <img class="modal-content" id="modalImg" onclick="event.stopPropagation()">
-  <div id="caption"></div>
-</div>

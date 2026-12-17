@@ -7,13 +7,9 @@ technologies: [ANSYS Workbench, ANSYS Mechanical (Static Structural), Spaceclaim
 ---
 
 
-<div style="clear: both;"></div>
-
-<div style="position: relative; top: -50px; margin-bottom: -25px;">
+<div class="summary-box">
   <strong>Objective:</strong> To validate the structural integrity of the F-1 rocket engine nozzle (mid and lower sections) used in NASA's Saturn V rocket during steady-state combustion.
 </div>
-
-<hr>
 
 ### 1. Engineering Data
 **Materials:** The main part of the nozzle uses 300 series stainless steel, and the bolt and nut holding the mid and lower nozzle together use A-286 steel.
@@ -23,10 +19,9 @@ technologies: [ANSYS Workbench, ANSYS Mechanical (Static Structural), Spaceclaim
 ### 2. Geometry
 In order to analyze the rocket nozzle more easily, only one slice of the whole nozzle was taken. Also, in order to simplify hand calculations to verify the ANSYS solver's solution, the shape was simplified into a slice of a cone, rather than a converging-diverging nozzle. The reason that this simplifies the geometry because it allows for the hoop stress formula (&sigma; = Pr/t) to be used. Though this does greatly simplify the calculations, there is little difference in the answers of the cone and the nozzle.
 
-<div style="text-align: center; margin: 25px 0;">
-<img src="{{ '/assets/images/RocketNozzleSlice.jpg' | relative_url }}" 
-     style="width: 65%; max-width: 500px; border-radius: 6px; border: 1px solid #ddd; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-<p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.8;">
+<div class="figure-center">
+<img src="{{ '/assets/images/RocketNozzleSlice.jpg' | relative_url }}" class="img-fluid border rounded" alt="Middle section of rocket nozzle slice used for solving the model">
+<p class="fig-caption">
     <i>Middle section of rocket nozzle slice used for solving the model</i>
 </p>
 </div>
@@ -37,10 +32,9 @@ In order to analyze the rocket nozzle more easily, only one slice of the whole n
 
 After generating the auto-generated mesh by ANSYS, I added a few changes. The first change was adding a specific sizing to the nozzle and the bolt & nut, with the bolt & nut having a mesh with an element size that is roughly three times finer than the nozzle body. The other change that I made was to add a hex dominant method to the entire geometry, as a cleaner mesh is achieved in this case. The mesh had a total of 26134 nodes and 4255 elements. Additionally, a frictionless boundary condition was added where the mid and top parts of the nozzle meet near the bolt to conduct a more rigorous test of the model. The force from the regen channel was also included in the analysis.
 
-<div style="text-align: center; margin: 25px 0;">
-<img src="{{ '/assets/images/RocketNozzleSliceMesh.jpg' | relative_url }}" 
-     style="width: 65%; max-width: 500px; border-radius: 6px; border: 1px solid #ddd; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-<p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.8;">
+<div class="figure-center">
+<img src="{{ '/assets/images/RocketNozzleSliceMesh.jpg' | relative_url }}" class="img-fluid border rounded" alt="Middle section mesh of the rocket nozzle slice">
+<p class="fig-caption">
     <i>Middle section mesh of the rocket nozzle slice</i>
 </p>
 </div>
@@ -53,47 +47,37 @@ For the analysis, I split the loading stages of the nozzle into three steps. The
 The results revealed that after the third time step, there might come to be a gap that is too big near the regen channel, which may cause some problems, as fuel could leak or could mix with oxidizer. However, that result is likely because of the frictionless boundary condition, and in a further analysis that would need to be refined, because, after all, the F-1 engine did see flight and successfully sent astronauts to the moon.
 <div class="row g-3" style="margin: 20px 0;">
   <div class="col-4 text-center">
-    <img src="{{ '/assets/images/TotalDeft1.jpg' | relative_url }}" class="img-fluid border rounded" style="height: 250px; width: 100%; object-fit: cover;">
-    <p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.8;"><i>Total Deformation at t=1</i></p>
+    <img src="{{ '/assets/images/TotalDeft1.jpg' | relative_url }}" class="img-fluid border rounded" style="height: 250px; width: 100%; object-fit: cover;" alt="Total Deformation at t=1">
+    <p class="fig-caption"><i>Total Deformation at t=1</i></p>
   </div>
   <div class="col-4 text-center">
-    <img src="{{ '/assets/images/TotalDeformationt2.jpg' | relative_url }}" class="img-fluid border rounded" style="height: 250px; width: 100%; object-fit: cover;">
-    <p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.8;"><i>Total Deformation at t=2</i></p>
+    <img src="{{ '/assets/images/TotalDeformationt2.jpg' | relative_url }}" class="img-fluid border rounded" style="height: 250px; width: 100%; object-fit: cover;" alt="Total Deformation at t=2">
+    <p class="fig-caption"><i>Total Deformation at t=2</i></p>
   </div>
   <div class="col-4 text-center">
-    <img src="{{ '/assets/images/TotalDeft3.jpg' | relative_url }}" class="img-fluid border rounded" style="height: 250px; width: 100%; object-fit: cover;">
-    <p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.8;"><i>Total Deformation at t=3</i></p>
+    <img src="{{ '/assets/images/TotalDeft3.jpg' | relative_url }}" class="img-fluid border rounded" style="height: 250px; width: 100%; object-fit: cover;" alt="Total Deformation at t=3">
+    <p class="fig-caption"><i>Total Deformation at t=3</i></p>
   </div>
 </div>
 
 <div class="row g-3" style="margin: 20px 0;">
   <div class="col-4 text-center">
-    <img src="{{ '/assets/images/gapt1.jpg' | relative_url }}" class="img-fluid border rounded shadow-sm" style="height: 250px; width: 100%; object-fit: cover;">
-    <p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.8;"><i>Gap at t=1</i></p>
+    <img src="{{ '/assets/images/gapt1.jpg' | relative_url }}" class="img-fluid border rounded shadow-sm" style="height: 250px; width: 100%; object-fit: cover;" alt="Gap at t=1">
+    <p class="fig-caption"><i>Gap at t=1</i></p>
   </div>
   <div class="col-4 text-center">
-    <img src="{{ '/assets/images/gapt2.jpg' | relative_url }}" class="img-fluid border rounded shadow-sm" style="height: 250px; width: 100%; object-fit: cover;">
-    <p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.8;"><i>Gap at t=2</i></p>
+    <img src="{{ '/assets/images/gapt2.jpg' | relative_url }}" class="img-fluid border rounded shadow-sm" style="height: 250px; width: 100%; object-fit: cover;" alt="Gap at t=2">
+    <p class="fig-caption"><i>Gap at t=2</i></p>
   </div>
   <div class="col-4 text-center">
-    <img src="{{ '/assets/images/gapt3.jpg' | relative_url }}" class="img-fluid border rounded shadow-sm" style="height: 250px; width: 100%; object-fit: cover;">
-    <p style="margin-top: 8px; font-size: 0.85rem; opacity: 0.8;"><i>Gap at t=3</i></p>
+    <img src="{{ '/assets/images/gapt3.jpg' | relative_url }}" class="img-fluid border rounded shadow-sm" style="height: 250px; width: 100%; object-fit: cover;" alt="Gap at t=3">
+    <p class="fig-caption"><i>Gap at t=3</i></p>
   </div>
 </div>
 
-<div style="text-align: center; margin: 40px 0;">
-<img src="{{ '/assets/images/VonMisesStress.jpg' | relative_url }}" 
-     style="width: 50%; max-width: 700px; border-radius: 8px; border: 1px solid #eee; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-<p style="margin-top: 12px; font-size: 0.9rem; opacity: 0.8;">
+<div class="figure-center">
+<img src="{{ '/assets/images/VonMisesStress.jpg' | relative_url }}" class="img-fluid border rounded" alt="Von Mises stress distribution">
+<p class="fig-caption">
     <i>Von Mises stress distribution</i>
 </p>
 </div>
-
-<div id="imageModal" class="modal">
-  <span class="close-btn">&times;</span>
-  <img class="modal-content" id="modalImg" onclick="event.stopPropagation()">
-  <div id="caption"></div>
-</div>
-
-<hr>
-

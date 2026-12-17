@@ -6,9 +6,9 @@ description: "Aerodynamic optimization of a wind turbine blade."
 technologies: [Spaceclaim, ANSYS Mechanical, ANSYS Fluent, ANSYS CFD-Post]
 ---
 
-**Objective:** Analyze how air interacts with the blade of a wind turbine, and how that interaction causes the wind turbine to rotate 
-
-<hr>
+<div class="summary-box">
+  <strong>Objective:</strong> Analyze how air interacts with the blade of a wind turbine, and how that interaction causes the wind turbine to rotate
+</div>
 
 ### 1. Geometry
 <div class="text-center mt-3 mb-5">
@@ -31,7 +31,7 @@ The geometry isolates a single blade from the three-blade wind turbine to allow 
       class="img-fluid border rounded" 
       style="height: 250px; width: 100%; object-fit: cover;"
       alt="Global Mesh">
-    <p class="text-muted small text-center mt-2"><i>Full Mesh</i></p>
+    <p class="fig-caption"><i>Full Mesh</i></p>
   </div>
 
   <div class="col-md-4 mb-3">
@@ -40,7 +40,7 @@ The geometry isolates a single blade from the three-blade wind turbine to allow 
       class="img-fluid border rounded" 
       style="height: 250px; width: 100%; object-fit: cover;"
       alt="Inflation Layers">
-    <p class="text-muted small text-center mt-2"><i>Side View with a Slice</i></p>
+    <p class="fig-caption"><i>Side View with a Slice</i></p>
   </div>
 
   <div class="col-md-4 mb-3">
@@ -49,7 +49,7 @@ The geometry isolates a single blade from the three-blade wind turbine to allow 
       class="img-fluid border rounded" 
       style="height: 250px; width: 100%; object-fit: cover;"
       alt="Trailing Edge Refinement">
-    <p class="text-muted small text-center mt-2"><i>Near-Blade Mesh</i></p>
+    <p class="fig-caption"><i>Near-Blade Mesh</i></p>
   </div>
 </div>
 
@@ -65,7 +65,7 @@ The mesh was made manually. As shown, the mesh is much more refined near the bla
       class="img-fluid border rounded" 
       style="height: 300px; width: 100%; object-fit: cover; object-position: center;"
       alt="Inlets">
-    <p class="text-muted small text-center mt-2"><i>Inlets</i></p>
+    <p class="fig-caption"><i>Inlets</i></p>
   </div>
 
   <div class="col-md-6 mb-3">
@@ -74,7 +74,7 @@ The mesh was made manually. As shown, the mesh is much more refined near the bla
       class="img-fluid border rounded" 
       style="height: 300px; width: 100%; object-fit: cover; object-position: center;"
       alt="Walls">
-    <p class="text-muted small text-center mt-2"><i>Outlet and Periodic Faces</i></p>
+    <p class="fig-caption"><i>Outlet and Periodic Faces</i></p>
   </div>
 
 
@@ -99,7 +99,7 @@ As for the pressure on the plane, I found that the pressure on the sides normal 
       class="img-fluid border rounded" 
       style="height: 170px; width: 100%; object-fit: cover;"
       alt="Global Mesh">
-    <p class="text-muted small text-center mt-2"><i>Turbine rear pressure contour</i></p>
+    <p class="fig-caption"><i>Turbine rear pressure contour</i></p>
   </div>
 
   <div class="col-md-4 mb-3">
@@ -108,7 +108,7 @@ As for the pressure on the plane, I found that the pressure on the sides normal 
       class="img-fluid border rounded" 
       style="height: 170px; width: 100%; object-fit: cover;"
       alt="Inflation Layers">
-    <p class="text-muted small text-center mt-2"><i>Turbine front pressure contour</i></p>
+    <p class="fig-caption"><i>Turbine front pressure contour</i></p>
   </div>
 
   <div class="col-md-4 mb-3">
@@ -117,7 +117,7 @@ As for the pressure on the plane, I found that the pressure on the sides normal 
       class="img-fluid border rounded" 
       style="height: 170px; width: 100%; object-fit: cover;"
       alt="Trailing Edge">
-    <p class="text-muted small text-center mt-2"><i>Fluid pressure contour on the plane at x= -10</i></p>
+    <p class="fig-caption"><i>Fluid pressure contour on the plane at x= -10</i></p>
   </div>
 </div>
 As shown below, I also plotted the velocity vectors and streamlines. On the left hand side image, it can be seen that the fluid slows (blue & green arrows) at higher pressures, and speeds up (red arrows) at lower pressures, which follows Bernoulli's Principle, which acts as a form of validation of the solution.
@@ -132,7 +132,7 @@ On the right hand side image, velocity streamlines are shown, originating from t
       class="img-fluid border rounded" 
       style="height: 300px; width: 100%; object-fit: cover; object-position: center;"
       alt="Inlets">
-    <p class="text-muted small text-center mt-2"><i>Velocity vectors at x = 10</i></p>
+    <p class="fig-caption"><i>Velocity vectors at x = 10</i></p>
   </div>
 
   <div class="col-md-6 mb-3">
@@ -141,16 +141,8 @@ On the right hand side image, velocity streamlines are shown, originating from t
       class="img-fluid border rounded" 
       style="height: 300px; width: 100%; object-fit: cover; object-position: center;"
       alt="Walls">
-    <p class="text-muted small text-center mt-2"><i>Velocity streamlines originating at the inlets</i></p>
+    <p class="fig-caption"><i>Velocity streamlines originating at the inlets</i></p>
   </div>
 
 
 </div>
-<hr>
-
-<div id="imageModal" class="modal">
-  <span class="close-btn">&times;</span>
-  <img class="modal-content" id="modalImg" onclick="event.stopPropagation()">
-  <div id="caption"></div>
-</div>
-

@@ -6,41 +6,19 @@ image: /assets/images/RocketEngine/NozzleFull.png
 permalink: /projects/2026-Rocket-Engine/cc-nozzle/
 technologies: [Autodesk Fusion 360, ANSYS Fluent, SpaceClaim, RPA, NASA CEA]
 current: true
+cover: true
 ---
-<div style="text-align: center; padding-bottom: 25px">
+<div class="page-hint">
   <em>Click to enlarge images</em>
 </div>
 
-<style>
-  /* Centers the default Jekyll page title */
-  h1 {
-    text-align: center;
-    margin-bottom: 25px;
-  }
-  
-  /* Stops the theme from floating the image and shrinks it */
-  img:not([style]) {
-    display: block !important;
-    float: none !important;
-    margin: 0 auto 40px auto !important;
-    max-width: 200px !important; /* Change this number to shrink/grow the nozzle */
-    width: 100% !important;
-  }
-</style>
-
 <div style="clear: both;"></div>
 
-<div style="margin-bottom: 25px; width: 100%; text-align: center; padding-top: 15px;">
-  <h2 style="font-size: 1.8rem; font-weight: 700; margin: 0; color: #111; letter-spacing: 0.5px;">
-    Combustion Chamber & Nozzle Architecture
-  </h2>
-</div>
+<h2 class="page-subtitle">Combustion Chamber & Nozzle Architecture</h2>
 
-<div style="width: 100%; display: block; color: #333; font-size: 1.05rem; line-height: 1.65;">
+<div>
 
-  <h3 style="color: #000000; font-weight: 800; font-size: 1.5rem; margin-bottom: 15px; padding-bottom: 5px;">
-    1. Thermodynamic Sizing & Geometry
-  </h3>
+  <h3>1. Thermodynamic Sizing & Geometry</h3>
   <p>
     This combustion chamber and converging-diverging nozzle were sized from scratch as an independent personal engine design. Using RPA and NASA CEA, the geometry was optimized for expansion and specific impulse. Due to the extreme flame temperatures of LOX/RP-1, a combination of counter-flow regenerative cooling and film cooling was implemented to prevent structural degradation of the chamber walls. Currently, the thermal structuring has not been finalized, and is something I am currently working on.
   </p>
@@ -57,19 +35,19 @@ current: true
 
   <div class="row mt-3 mb-5 justify-content-center">
     <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/RocketEngine/NozzleFull.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Chamber Profile">
-      <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">Chamber & Nozzle Profile</p>
+      <img src="{{ '/assets/images/RocketEngine/NozzleFull.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 1/1; object-fit: contain; background: #acacac; display: block; cursor: zoom-in;" alt="Chamber Profile">
+      <p class="fig-caption">Chamber & Nozzle Profile</p>
     </div>
     <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/RocketEngine/Regen-CS.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Cooling Channels">
-      <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">Regenerative Cooling Channel Cross-Section</p>
+      <img src="{{ '/assets/images/RocketEngine/Regen-CS.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; cursor: zoom-in;" alt="Cooling Channels">
+      <p class="fig-caption">Regenerative Cooling Channel Cross-Section</p>
     </div>
   </div>
 
 
-  <h3 style="color: #000000; font-weight: 800; font-size: 1.5rem; margin-bottom: 15px; padding-bottom: 5px;">
-    2. Conjugate Heat Transfer (CHT) Simulation
-  </h3>
+  <hr>
+
+  <h3>2. Conjugate Heat Transfer (CHT) Simulation</h3>
   <p>
     To accurately predict the wall temperatures and validate the cooling architecture, a Conjugate Heat Transfer (CHT) simulation was set up in ANSYS Fluent. This model couples the fluid domains (hot combustion gas and cold RP-1 coolant) with the solid thermal conduction through the CuCrZr walls.
   </p>
@@ -81,15 +59,15 @@ current: true
 <div class="row mt-3 mb-5 justify-content-center">
     <div class="col-md-4 col-12 mb-4 text-center">
     <img src="{{ '/assets/images/RocketEngine/cht-mesh.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Mach Contour">
-    <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">Full Mesh</p>
+    <p class="fig-caption">Full Mesh</p>
     </div>
     <div class="col-md-4 col-12 mb-4 text-center">
     <img src="{{ '/assets/images/RocketEngine/cht-mesh-close.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Wall Temp Contour">
-    <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">Solid Mesh</p>
+    <p class="fig-caption">Solid Mesh</p>
     </div>
     <div class="col-md-4 col-12 mb-4 text-center">
     <img src="{{ '/assets/images/RocketEngine/cht-mesh-rllyclose.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Heat Flux">
-    <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">Boundary Layer Mesh (y+=1)</p>
+    <p class="fig-caption">Boundary Layer Mesh (y+=1)</p>
     </div>
 </div>
 
@@ -104,23 +82,23 @@ current: true
 
   <div class="row mt-3 mb-5 justify-content-center">
     <div class="col-md-4 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/RocketEngine/cht-vel.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Mach Contour">
-      <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">Velocity Contour</p>
+      <img src="{{ '/assets/images/RocketEngine/cht-vel.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 2/1; object-fit: contain; background: #e5e9f0; display: block; cursor: zoom-in;" alt="Mach Contour">
+      <p class="fig-caption">Velocity Contour</p>
     </div>
     <div class="col-md-4 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/RocketEngine/cht-temp.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Wall Temp Contour">
-      <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">Solid Wall Temperature Profile</p>
+      <img src="{{ '/assets/images/RocketEngine/cht-temp.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 2/1; object-fit: contain; background: #e5e9f0; display: block; cursor: zoom-in;" alt="Wall Temp Contour">
+      <p class="fig-caption">Solid Wall Temperature Profile</p>
     </div>
     <div class="col-md-4 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/RocketEngine/cht-heatflux.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Heat Flux">
-      <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">Wall Heat Flux</p>
+      <img src="{{ '/assets/images/RocketEngine/cht-heatflux.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 2/1; object-fit: contain; background: #e5e9f0; display: block; cursor: zoom-in;" alt="Heat Flux">
+      <p class="fig-caption">Wall Heat Flux</p>
     </div>
   </div>
 
 
-  <h3 style="color: #000000; font-weight: 800; font-size: 1.5rem; margin-bottom: 15px; padding-bottom: 5px;">
-    3. Thermal Verdict & Iterative Improvements
-  </h3>
+  <hr>
+
+  <h3>3. Thermal Verdict & Iterative Improvements</h3>
   <ul style="margin-bottom: 50px;">
   
   <li><strong>Max Nozzle Temperature:</strong> The simulation accurately predicted a maximum wall temperature in the nozzle expansion section of <strong>1050 K</strong>, which will cause the walls to melt, addressing the need for film cooling.</li>
@@ -137,20 +115,4 @@ current: true
   
   <p style="margin-bottom:25px"><strong>A refined CHT simulation utilizing an updated mesh and precise injector boundary physics is currently underway to accurately model the localized film cooling effects and more accurate gas entry.</strong></p>
 
-</div> <style>
-  #modalImg {
-    width: auto !important;
-    height: auto !important;
-    max-width: 90vw !important;
-    max-height: 90vh !important;
-    object-fit: contain !important;
-    margin: auto;
-    display: block;
-  }
-</style>
-
-<div id="imageModal" class="modal">
-  <span class="close-btn">&times;</span>
-  <img class="modal-content" id="modalImg" onclick="event.stopPropagation()">
-  <div id="caption"></div>
 </div>

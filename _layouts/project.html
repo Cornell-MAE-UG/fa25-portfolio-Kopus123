@@ -2,11 +2,12 @@
 layout: default
 ---
 
+{% if page.narrow %}<div class="narrow-page">{% endif %}
 <h1>{{ page.title }}</h1>
 
-{% unless page.hide_header_image %}
-<p><img src="{{ page.image | relative_url }}" alt="{{ page.imagealt }}" class="project-image" /></p>
-{% endunless %}
+{% if page.image and page.hide_header_image != true %}
+<p><img src="{{ page.image | relative_url }}" alt="{{ page.title }}" class="{% if page.cover %}cover-image{% else %}project-image{% endif %}"></p>
+{% endif %}
 
 {{ content }}
 
@@ -28,3 +29,4 @@ layout: default
     <i class="bi bi-arrow-left-circle-fill"></i> {{ back_label }}
   </a>
 </div>
+{% if page.narrow %}</div>{% endif %}

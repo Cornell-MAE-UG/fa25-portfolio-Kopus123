@@ -1,6 +1,6 @@
 ---
 layout: project
-title: Torque Wrench Design
+title: Torque Wrench Design (MAE 3270)
 description: Design of a 3/8" drive, 600 in-lbf horizontally indicating torque wrench using hand calculations, CAD, and FEA (MAE 3270).
 permalink: /projects/torque-wrench/
 image: /assets/images/TorqueWrench/render.png
@@ -8,6 +8,7 @@ image_fit: contain
 image_bg: "#b2b2b2"
 hide_header_image: true
 technologies: [Python (NumPy), Ansys Granta, Mechanics of Materials]
+coursework_date: 2026-12-09
 ---
 
 <div style="clear: both;"></div>
@@ -41,7 +42,7 @@ technologies: [Python (NumPy), Ansys Granta, Mechanics of Materials]
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-10 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/TorqueWrench/baseline_cad.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Baseline CAD model with dimensions">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Baseline design: L = 16 in, h = 0.45 in, b = 0.5 in</p>
+    <p class="fig-caption">Baseline design: L = 16 in, h = 0.45 in, b = 0.5 in</p>
   </div>
 </div>
 
@@ -75,11 +76,11 @@ technologies: [Python (NumPy), Ansys Granta, Mechanics of Materials]
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/TorqueWrench/baseline_max_principal.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Baseline: maximum principal (normal) stress">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Baseline: maximum principal (normal) stress</p>
+    <p class="fig-caption">Baseline: maximum principal (normal) stress</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/TorqueWrench/baseline_total_deformation.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Baseline: total deformation, maximum at the load point">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Baseline: total deformation, maximum at the load point</p>
+    <p class="fig-caption">Baseline: total deformation, maximum at the load point</p>
   </div>
 </div>
 
@@ -88,11 +89,11 @@ technologies: [Python (NumPy), Ansys Granta, Mechanics of Materials]
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/TorqueWrench/baseline_von_mises.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Baseline: equivalent (von Mises) stress near the drive">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Baseline: equivalent (von Mises) stress near the drive</p>
+    <p class="fig-caption">Baseline: equivalent (von Mises) stress near the drive</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/TorqueWrench/baseline_safety_factor.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Baseline: safety factor based on yield">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Baseline: safety factor based on yield</p>
+    <p class="fig-caption">Baseline: safety factor based on yield</p>
   </div>
 </div>
 </details>
@@ -216,7 +217,7 @@ if vols:
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-10 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/TorqueWrench/my_design_cad.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="My design CAD model with dimensions">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">My design: L = 29.5 in, h = 0.75 in, b = 0.5 in</p>
+    <p class="fig-caption">My design: L = 29.5 in, h = 0.75 in, b = 0.5 in</p>
   </div>
 </div>
 
@@ -253,11 +254,11 @@ if vols:
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/TorqueWrench/fixed_support.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Fixed support on the faces of the square drive">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Fixed support on the faces of the square drive</p>
+    <p class="fig-caption">Fixed support on the faces of the square drive</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/TorqueWrench/force.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="90.472 N force on the end of the handle (600 in-lbf about the drive)">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">90.472 N force on the end of the handle (600 in-lbf about the drive)</p>
+    <p class="fig-caption">90.472 N force on the end of the handle (600 in-lbf about the drive)</p>
   </div>
 </div>
 
@@ -265,14 +266,14 @@ if vols:
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-10 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/TorqueWrench/max_principal.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Maximum principal (normal) stress contour">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Maximum principal (normal) stress contour</p>
+    <p class="fig-caption">Maximum principal (normal) stress contour</p>
   </div>
 </div>
 
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-10 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/TorqueWrench/total_deformation.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Total deformation, maximum at the load point">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Total deformation, maximum at the load point</p>
+    <p class="fig-caption">Total deformation, maximum at the load point</p>
   </div>
 </div>
 
@@ -281,11 +282,11 @@ if vols:
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/TorqueWrench/von_mises.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Equivalent (von Mises) stress near the drive">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Equivalent (von Mises) stress near the drive</p>
+    <p class="fig-caption">Equivalent (von Mises) stress near the drive</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/TorqueWrench/safety_factor.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Safety factor based on yield">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Safety factor based on yield</p>
+    <p class="fig-caption">Safety factor based on yield</p>
   </div>
 </div>
 </details>
@@ -334,9 +335,3 @@ if vols:
 <p><strong>4. Why is lifelong learning essential for engineers, and how do you envision approaching continuous learning throughout your career?</strong></p>
 <p>Without lifelong learning, an individual cannot meaningfully progress, even if tools such as AI do increasingly complex work, as the credibility of the engineer would become weaker as AI advances and they don't, as they cannot reliably check the generated information with certainty. Additionally, if many engineers do not learn continuously throughout their lives, then eventually I think society will reach a stagnation point in which we cannot advance anymore, because too few people have the proper experience to advance society.</p>
 <p>I anticipate continuous learning throughout my life by not only stopping at my college life, but also learning greatly from the jobs that I will take in the future. I once heard from the COO of a certain company that it is good to switch jobs every 5 or so years so that you may get new experiences and so that you do not stagnate your advancement as an engineer and as a person. I believe that is a good approach to have when experiencing technical stagnation. If life allows, I might also get a master's degree in either engineering management or mechanical/aerospace engineering to further my theoretical and designing knowledge. As per AI, I am also making more of an effort to try to ask it fewer questions that I could answer or figure out myself after some time of work or thinking, as I think that will overall help me in achieving depth in certain specific disciplines that I find interest in, such as mechanical design and CFD. I only would like to use AI as a tool to aid my work, not to figure it out for me.</p>
-
-<div id="imageModal" class="modal">
-  <span class="close-btn">&times;</span>
-  <img class="modal-content" id="modalImg" onclick="event.stopPropagation()">
-  <div id="caption"></div>
-</div>

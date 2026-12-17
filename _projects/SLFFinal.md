@@ -1,9 +1,11 @@
 ---
 layout: project
-title: Adjustable Netting Post (MAE 2250 at Cornell University)
+title: Adjustable Netting Post (MAE 2250)
 description: Telescoping trellis post for efficient insect netting management during vineyard harvest
 image: /assets/images/SLF.jpg
 technologies: Mechanical Design
+coursework_date: 2026-05-05
+cover: true
 ---
 
 ## Table of Contents
@@ -115,14 +117,15 @@ Install the pulley pin and pulley wheel/body onto the top of the outer tube.
 
 **Step 3: Insert pin handle through the outer tube into the inner tube**
 
-<div style="display: flex; justify-content: center; gap: 20px;">
+<div class="photo-row">
   <img src="{{ '/assets/images/MAE2250/Handle.png' | relative_url }}" style="width: 30%;" alt="Pin Handle">
   <img src="{{ '/assets/images/MAE2250/InnerTube.png' | relative_url }}" style="width: 30%;" alt="Pin Handle Slot">
-  <img src="{{ '/assets/images/MAE2250/What.png' | relative_url }}" width="40%" alt="Result">
+  <img src="{{ '/assets/images/MAE2250/What.png' | relative_url }}" style="width: 30%;" alt="Result">
 </div>
+
 **Step 4: Tie rope around pin handle, run through mounted pulley**
 
-<div style="display: flex; justify-content: center;align-items: center; gap: 20px;">
+<div class="photo-row">
   <img src="{{ '/assets/images/MAE2250/PulleyString.png' | relative_url }}" style="width: 30%;" alt="Rope setup">
   <img src="{{ '/assets/images/MAE2250/ExtendedIRL.png' | relative_url }}" style="width: 30%;" alt="Pulley close-up">
 </div>
@@ -205,7 +208,7 @@ Our mechanism is designed to save manual labor and time, so it is imperative tha
 
 ### Bill of Materials
 
-<div style="display: flex; gap: 2rem; align-items: flex-start;">
+<div class="photo-row">
 <div style="flex: 1;">
 <img src="{{ "/assets/images/MAE2250/table.png" | relative_url }}" width="100%" alt="Bill of materials table">
 </div>

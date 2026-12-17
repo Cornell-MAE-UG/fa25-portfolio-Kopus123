@@ -7,27 +7,10 @@ status: current
 image: /assets/images/DiffWrist/prototype.jpg
 technologies: [Autodesk Fusion 360, OpenSCAD, Python (manifold3d, CadQuery/OpenCascade, Shapely), 3D Printing (Bambu Lab Studio), moteus motor controllers]
 current: true
+cover: true
 ---
 
 <div style="clear: both;"></div>
-
-<style>
-  /* Center title */
-  h1 {
-    text-align: center;
-    margin-bottom: 25px;
-  }
-
-  /* Scope main content images specifically so modals are never touched */
-  .container img:not(.modal-content),
-  .post-content img:not(#modalImg) {
-    display: block;
-    margin: 0 auto 40px auto;
-    max-width: 600px;
-    width: 100%;
-    height: auto;
-  }
-</style>
 
 <div class="summary-box">
   <h4>At a Glance</h4>
@@ -52,12 +35,12 @@ current: true
       <source src="{{ '/assets/images/DiffWrist/prototype_test.mp4' | relative_url }}" type="video/mp4">
       Your browser does not support embedded video.
     </video>
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">3D-printed prototype running pitch and roll on two motors, controlled manually via keyboard</p>
+    <p class="fig-caption">3D-printed prototype running pitch and roll on two motors, controlled manually via keyboard</p>
   </div>
 </div>
 
-<div style="text-align: center; padding-bottom: 10px">
-  <em>Click images to enlarge · click the red headings to expand details</em>
+<div class="page-hint">
+  <em>Click images to enlarge · click the teal headings to expand details</em>
 </div>
 
 ### 1. Why a Differential
@@ -77,17 +60,19 @@ current: true
 <p>Other requirements: low backlash for manipulation accuracy, compact and light, a hollow center for end-effector wiring, and manufacturable in house or by outsourcing. The CubeMars planetary gearboxes already add about 0.2° of backlash that can't be designed out, so the goal is for the wrist gears to add nothing on top of that.</p>
 </details>
 
+---
+
 ### 2. The Gear: Trochoidal Crown + Conical Rollers
 <p>One gear's teeth are replaced with free-spinning conical rollers. The other gear's teeth are shaped by the exact path those rollers sweep, so the rollers stay in contact with the teeth throughout the mesh, with 3–4 engaged at once. With no gap between roller and tooth, there is theoretically no backlash: about 0–1 arcmin if machined well.</p>
 
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/DiffWrist/assembly_iso.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Gear set render">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">17-tooth trochoidal crown (gold) between two 12-roller wheels</p>
+    <p class="fig-caption">17-tooth trochoidal crown (gold) between two 12-roller wheels</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/DiffWrist/assembly_side.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Gear set side view">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Side view: tapered rollers aimed at the common apex</p>
+    <p class="fig-caption">Side view: tapered rollers aimed at the common apex</p>
   </div>
 </div>
 
@@ -124,11 +109,11 @@ current: true
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/DiffWrist/v3_cad.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="V3 CAD">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Current design (V3): spider block, sheet-metal motor bracket, carbon-fiber tube interface</p>
+    <p class="fig-caption">Current design (V3): spider block, sheet-metal motor bracket, carbon-fiber tube interface</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/DiffWrist/print2.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Second 3D printed prototype">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">V3 printed prototype</p>
+    <p class="fig-caption">V3 printed prototype</p>
   </div>
 </div>
 
@@ -139,7 +124,7 @@ current: true
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-8 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/DiffWrist/v1_cad.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="V1 CAD">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">V1 CAD: motors on either side, crown on the output carrier</p>
+    <p class="fig-caption">V1 CAD: motors on either side, crown on the output carrier</p>
   </div>
 </div>
 
@@ -147,15 +132,15 @@ current: true
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/DiffWrist/v2_section.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="V2 section view">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">V2 section view: bearings, shafts, and the roller/crown mesh</p>
+    <p class="fig-caption">V2 section view: bearings, shafts, and the roller/crown mesh</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/DiffWrist/v2_front.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="V2 front view">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">V2 front view</p>
+    <p class="fig-caption">V2 front view</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/DiffWrist/v2_with_ee.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="V2 with end effector">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">V2 with the <a href="{{ '/projects/cmr-end-effector/' | relative_url }}">end effector</a> mounted</p>
+    <p class="fig-caption">V2 with the <a href="{{ '/projects/cmr-end-effector/' | relative_url }}">end effector</a> mounted</p>
   </div>
 </div>
 
@@ -168,7 +153,7 @@ current: true
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-8 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/DiffWrist/print1.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="First 3D printed prototype">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">First 3D-printed prototype</p>
+    <p class="fig-caption">First 3D-printed prototype</p>
   </div>
 </div>
 
@@ -196,7 +181,7 @@ current: true
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-8 col-12 mb-4 text-center">
       <img src="{{ '/assets/images/DiffWrist/prototype.jpg' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Differential wrist hooked up to motors">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Motor test rig (power and CAN-FD wires daisy-chained from left to right; power supply not shown)</p>
+    <p class="fig-caption">Motor test rig (power and CAN-FD wires daisy-chained from left to right; power supply not shown)</p>
   </div>
 </div>
 <ul>
@@ -227,12 +212,12 @@ current: true
 
 <div class="row mt-3 mb-4 justify-content-center">
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/DiffWrist/backlash_setup.jpg' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Test setup: roller wheels clamped in a vise, laser taped to a 0.2 m arm on the output">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Test setup: roller wheels clamped in a vise, laser taped to a 0.2 m arm on the output</p>
+      <img src="{{ '/assets/images/DiffWrist/backlash_setup.jpg' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 35%; display: block; cursor: zoom-in;" alt="Test setup: roller wheels clamped in a vise, laser taped to a 0.2 m arm on the output">
+    <p class="fig-caption">Test setup: roller wheels clamped in a vise, laser taped to a 0.2 m arm on the output</p>
   </div>
   <div class="col-md-6 col-12 mb-4 text-center">
-      <img src="{{ '/assets/images/DiffWrist/backlash_laser.jpg' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: auto; display: block; cursor: zoom-in;" alt="Laser spot on a wall 1.2 m from the pivot, with marked positions">
-    <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Laser spot on a wall 1.2 m from the pivot, with marked positions</p>
+      <img src="{{ '/assets/images/DiffWrist/backlash_laser.jpg' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 35%; display: block; cursor: zoom-in;" alt="Laser spot on a wall 1.2 m from the pivot, with marked positions">
+    <p class="fig-caption">Laser spot on a wall 1.2 m from the pivot, with marked positions</p>
   </div>
 </div>
 
@@ -284,9 +269,3 @@ current: true
 <li>Fix the top-plate flex and run FEA on the slotted roller shaft</li>
 </ul>
 </details>
-
-<div id="imageModal" class="modal">
-  <span class="close-btn">&times;</span>
-  <img class="modal-content" id="modalImg" onclick="event.stopPropagation()">
-  <div id="caption"></div>
-</div>

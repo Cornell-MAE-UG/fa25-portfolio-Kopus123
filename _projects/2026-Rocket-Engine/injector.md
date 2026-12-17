@@ -6,44 +6,24 @@ image: /assets/images/RocketEngine/inj-render.png
 permalink: /projects/2026-Rocket-Engine/injector/
 technologies: [Autodesk Fusion 360, Ansys Fluent, Ansys Fluent Meshing, Ansys Mechanical Meshing and Solver, SpaceClaim, Research Papers (Sp-125, sp8089, etc.), Google Sheets]
 current: true
+cover: true
 ---
-<div style= "text-align: center; padding-bottom: 25px">
+<div class="page-hint">
   <em>Click to enlarge images</em>
 </div>
-<style>
-  /* Centers the default Jekyll page title */
-  h1 {
-    text-align: center;
-    margin-bottom: 25px;
-  }
+<h2 class="page-subtitle">Impinging Injector Architecture</h2>
 
-  /* Centers the auto-injected layout image without breaking our custom grid */
-  img:not([style]) {
-    display: block;
-    margin: 0 auto 40px auto;
-    max-width: 600px;
-    width: 100%;
-  }
-</style>
-<div style="margin-bottom: 25px; width: 100%; text-align: center;">
-  <h2 style="font-size: 1.8rem; font-weight: 700; margin: 0; color: #111; letter-spacing: 0.5px;">
-    Impinging Injector Architecture
-  </h2>
-</div>
+<div>
 
-<div style="width: 100%; display: block; color: #333; font-size: 1.05rem; line-height: 1.65;">
-
-  <h3 style="color: #000000; font-weight: 800; font-size: 1.5rem; margin-bottom: 15px; padding-bottom: 5px;">
-    1. System Sizing & Geometry
-  </h3>
+  <h3>1. System Sizing & Geometry</h3>
   <p>
     The injector was designed from scratch for a thrust chamber using LOX/RP-1. The primary objective of the design is to learn the design of thrust chambers and injectors. The injector-specific objectives are as follows: ensure proper impingement and mixing of propellants, keep the injector thermally stable, and satisfy my design parameters (listed below).
   </p>
   
   <ul style="margin-bottom: 30px;">
     <li><strong>Propellants:</strong> LOX/RP-1</li>
-    <li><strong>Target O/F Ratio:</strong>2.4</li>
-    <li><strong>Total Mass Flow:</strong>1.884 kg/s (LOX: 1.33 kg/s, RP-1: .554 kg/s (15% to film cooling))</li>
+    <li><strong>Target O/F Ratio:</strong> 2.4</li>
+    <li><strong>Total Mass Flow:</strong> 1.884 kg/s (LOX: 1.33 kg/s, RP-1: .554 kg/s (15% to film cooling))</li>
     <li><strong>Element Type:</strong> Unlike Triplets</li>
     <li><strong>Impingement Angle:</strong> 45 degrees designed to optimize the momentum ratio and distance from injector faceplate; -5 degree beta angle (towards the combustion chamber axis) to keep impingement far from chamber walls</li>
     <li><strong>Pressure Drop (ΔP):</strong> Designed for a 689476 Pa pressure drop (25% of chamber pressure) across the injector face to guarantee sufficient velocities through orifices</li>
@@ -74,18 +54,18 @@ current: true
   
   <div style="display: flex; gap: 20px; margin-bottom: 40px; flex-wrap: wrap; justify-content: center;">
   {%comment%} <!-- OLD IMAGES-->
-    <div style="flex: 1; min-width: 300px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+    <div style="flex: 1; min-width: 300px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow);">
       <img src="{{ '/assets/images/RocketEngine/inj-render.png' | relative_url }}" alt="Injector Render" style="width: 100%; display: block;" />
-      <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Full Injector Render</p>
+      <p class="fig-caption">Full Injector Render</p>
     </div>
-    <div style="flex: 1; min-width: 300px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+    <div style="flex: 1; min-width: 300px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow);">
       <img src="{{ '/assets/images/RocketEngine/inj-faceplate.png' | relative_url }}" alt="Injector Faceplate" style="width: 100%; display: block;" />
-      <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Injector Faceplate</p>
+      <p class="fig-caption">Injector Faceplate</p>
     </div>
     {%endcomment%} <!--END OLD IMAGES-->
-    <div style="flex: 1; min-width: 300px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+    <div style="flex: 1; min-width: 300px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow);">
       <img src="{{ '/assets/images/RocketEngine/inj-cross-sec.png' | relative_url }}" alt="Injector Cross Section" style="width: 100%; display: block;" />
-      <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Injector Cross Section (old)</p>
+      <p class="fig-caption">Injector Cross Section (old)</p>
     </div>
   </div>
 
@@ -93,16 +73,16 @@ current: true
 <!-- FEA GOES HERE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!-->
 <h4>ii. FEA Analysis</h4>
 <ul style = "margin-bottom: 50px;">
-<li>I decided to run a transient thermal FEA simulation on the injector to ensure that the propellants stay in their proper phases thorughout the injector</li>
-<li>The mesh contained over 6 million cells to accomodate for the many small features in my injector, such as the orifices</li>
+<li>I decided to run a transient thermal FEA simulation on the injector to ensure that the propellants stay in their proper phases throughout the injector</li>
+<li>The mesh contained over 6 million cells to accommodate for the many small features in my injector, such as the orifices</li>
 <li>I found from a 15 sec burntime that, within only a few seconds, the bottom of the LOX dome reaches over 150 K, which would consequently boil the LOX entering the orifices and would ruin the mass flow entering the chamber
 <ul><li>Therefore, the FEA proved that I need some sort of cooling mechanism to keep the LOX dome cool enough</li></ul></li>
 <li>The FEA also revealed that the injector faceplate reaches past its melting point up halfway to the injector after the burn, so I decided to add a thermal coating on the faceplate to prevent this (details still in the works)</li>
 </ul>
 
-<div style="flex: 1; min-width: 300px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<div style="flex: 1; min-width: 300px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow);">
       <img src="{{ '/assets/images/RocketEngine/featemps.png' | relative_url }}" alt="Injector Cross Section" style="width: 100%; display: block;" />
-      <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">FEA temperature results</p>
+      <p class="fig-caption">FEA temperature results</p>
     </div>
 
 <h4>iii. New injector features</h4>
@@ -112,17 +92,17 @@ current: true
     <li>Number of regen channels has gone up from 60 to 80 (elaborated on in the nozzle page)</li>
 </ul>
 
-<div style="flex: 1; min-width: 300px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<div style="flex: 1; min-width: 300px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow);">
       <img src="{{ '/assets/images/RocketEngine/injCSnew.png' | relative_url }}" alt="Injector Cross Section" style="width: 100%; display: block;" />
-      <p style="text-align: center; font-size: 0.9rem; padding: 10px; margin: 0; background: #f9f9f9;">Injector Cross Section (new)</p>
+      <p class="fig-caption">Injector Cross Section (new)</p>
     </div>
 
 
 
 
-  <h3 style="color: #000000; font-weight: 800; font-size: 1.5rem; margin-bottom: 15px; padding-bottom: 5px;">
-    2. Transient Multi-Phase CFD (ANSYS Fluent, Older Injector Design)
-  </h3>
+  <hr>
+
+  <h3>2. Transient Multi-Phase CFD (ANSYS Fluent, Older Injector Design)</h3>
   <p>
     To validate the impingement, a transient cold-flow simulation was executed.
   </p>
@@ -138,17 +118,17 @@ current: true
   <div class="d-flex flex-wrap justify-content-center gap-4 mt-3 mb-5">
     <div style="width: 28%; min-width: 220px; text-align: center;">
       <img src="{{ '/assets/images/RocketEngine/full-mesh.png' | relative_url }}" class="img-fluid border rounded" style="height: 220px; width: 100%; object-fit: cover;" alt="Periodic Injector Mesh">
-      <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">Injector Mesh</p>
+      <p class="fig-caption">Injector Mesh</p>
     </div>
     
     <div style="width: 28%; min-width: 220px; text-align: center;">
       <img src="{{ '/assets/images/RocketEngine/lox-bls.png' | relative_url }}" class="img-fluid border rounded" style="height: 220px; width: 100%; object-fit: cover;" alt="LOX Orifice Boundary Layers">
-      <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">LOX Orifice Boundary Layers</p>
+      <p class="fig-caption">LOX Orifice Boundary Layers</p>
     </div>
     
     <div style="width: 28%; min-width: 220px; text-align: center;">
       <img src="{{ '/assets/images/RocketEngine/rp1-bls.png' | relative_url }}" class="img-fluid border rounded" style="height: 220px; width: 100%; object-fit: cover;" alt="RP-1 Orifice Boundary Layers">
-      <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">RP-1 Orifice Boundary Layers</p>
+      <p class="fig-caption">RP-1 Orifice Boundary Layers</p>
     </div>
   </div>
 
@@ -164,22 +144,22 @@ current: true
     
     <div class="col-6 mb-4 text-center">
       <img src="{{ '/assets/images/RocketEngine/inj-vol-frac.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Volume Fraction">
-      <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">VOF Phase Tracking</p>
+      <p class="fig-caption">VOF Phase Tracking</p>
     </div>
     
     <div class="col-6 mb-4 text-center">
       <img src="{{ '/assets/images/RocketEngine/inj-vel-vol-rndr.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Velocity Volume Render">
-      <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">Velocity Magnitude</p>
+      <p class="fig-caption">Velocity Magnitude</p>
     </div>
 
     <div class="col-6 mb-4 text-center">
       <img src="{{ '/assets/images/RocketEngine/inj-vel-vec.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Velocity Vectors">
-      <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">Velocity Vectors & Recirculation</p>
+      <p class="fig-caption">Velocity Vectors & Recirculation</p>
     </div>
     
     <div class="col-6 mb-4 text-center">
       <img src="{{ '/assets/images/RocketEngine/inj-pres-vol-rndr.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in;" alt="Pressure Volume Render">
-      <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 0;">Manifold Pressure Distribution</p>
+      <p class="fig-caption">Manifold Pressure Distribution</p>
     </div>
 
   </div>
@@ -204,23 +184,5 @@ current: true
   <ul>
   <li>Ideas for the thermal coating on the faceplate need to be finalized, or a new solution must be found to prevent half of the faceplate melting during the burn</li>
   <li>A CFD simulation (even simple) must be run to ensure the manifolds work as intended. Impingement has been verified so in that simulation I could disregard the impingement and use the orifices as outlets</li>
-  <li>There is currently a very small wall between the LOX orifices and the RP-1 manifolds, which are too small to fit an o-ring to prevent mixing. An alternate solution must be found or the geometry must change to accomodate for an o-ring</li>
+  <li>There is currently a very small wall between the LOX orifices and the RP-1 manifolds, which are too small to fit an o-ring to prevent mixing. An alternate solution must be found or the geometry must change to accommodate for an o-ring</li>
   </ul>
-
-<style>
-  #modalImg {
-    width: auto !important;
-    height: auto !important;
-    max-width: 90vw !important;
-    max-height: 90vh !important;
-    object-fit: contain !important;
-    margin: auto;
-    display: block;
-  }
-</style>
-
-<div id="imageModal" class="modal">
-  <span class="close-btn">&times;</span>
-  <img class="modal-content" id="modalImg" onclick="event.stopPropagation()">
-  <div id="caption"></div>
-</div>

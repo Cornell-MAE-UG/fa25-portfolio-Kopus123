@@ -6,9 +6,7 @@ description: "Three-dimensional transient multiphase CFD of LPC's Ursa I injecto
 technologies: [Spaceclaim, ANSYS Fluent, ANSYS CFD-Post]
 ---
 
-<div style="clear: both;"></div>
-
-<div style="position: relative; top: -50px; margin-bottom: -25px;">
+<div class="summary-box">
   <strong>Objective:</strong> Extend the <a href="{{ '/analysis/Injector2D/' | relative_url }}">2D Ursa I injector simulation</a> to the full 3D geometry, using a multiphase Volume of Fluid (VOF) model to track the liquid jets, how they impinge, and how flow behaves at the orifice entrances.
   <br>
   <br>
@@ -16,7 +14,6 @@ technologies: [Spaceclaim, ANSYS Fluent, ANSYS CFD-Post]
   <br>
   <em>This page will be updated shortly with more information about the process. Right now a general overview is given.</em>
 </div>
-<hr>
 
 ### 1. Geometry
 <ul>
@@ -51,20 +48,20 @@ technologies: [Spaceclaim, ANSYS Fluent, ANSYS CFD-Post]
 
 <div class="row justify-content-center mt-4">
   <div class="col-md-6 mb-3 text-center">
-    <img src="{{ '/assets/images/Ursa3DCFD/Fullimpingment.png' | relative_url }}" class="img-fluid border rounded" style="max-height: 500px; width: auto; cursor: zoom-in;" alt="Full impingement, liquid volume fraction">
-    <p style="font-size: 0.9rem; margin-top: 10px;">Liquid volume fraction: jets merge into a single column</p>
+    <img src="{{ '/assets/images/Ursa3DCFD/Fullimpingment.png' | relative_url }}" class="img-fluid border rounded" style="width: 100%; height: 493px; object-fit: contain; background: var(--card); cursor: zoom-in;" alt="Full impingement, liquid volume fraction">
+    <p class="fig-caption">Liquid volume fraction: jets merge into a single column</p>
   </div>
   <div class="col-md-6 mb-3 text-center">
     <img src="{{ '/assets/images/Ursa3DCFD/ImpingementCloseup.png' | relative_url }}" class="img-fluid border rounded" style="max-height: 500px; width: auto; cursor: zoom-in;" alt="Impingement close-up">
-    <p style="font-size: 0.9rem; margin-top: 10px;">Close-up of the impingement points</p>
+    <p class="fig-caption">Close-up of the impingement points</p>
   </div>
   <div class="col-md-6 mb-3 text-center">
     <img src="{{ '/assets/images/Ursa3DCFD/VelVolRndrFront.png' | relative_url }}" class="img-fluid border rounded w-100" style="height: auto; cursor: zoom-in;" alt="Velocity volume rendering">
-    <p style="font-size: 0.9rem; margin-top: 10px;">Velocity volume rendering</p>
+    <p class="fig-caption">Velocity volume rendering</p>
   </div>
   <div class="col-md-6 mb-3 text-center">
     <img src="{{ '/assets/images/Ursa3DCFD/FullVelStream.png' | relative_url }}" class="img-fluid border rounded w-100" style="height: auto; cursor: zoom-in;" alt="Velocity streamlines">
-    <p style="font-size: 0.9rem; margin-top: 10px;">Velocity streamlines</p>
+    <p class="fig-caption">Velocity streamlines</p>
   </div>
 </div>
 
@@ -78,19 +75,19 @@ technologies: [Spaceclaim, ANSYS Fluent, ANSYS CFD-Post]
 <div class="row justify-content-center mt-4">
   <div class="col-md-6 mb-3 text-center">
     <img src="{{ '/assets/images/Ursa3DCFD/PresGrad.png' | relative_url }}" class="img-fluid border rounded w-100" style="height: auto; cursor: zoom-in;" alt="Pressure gradient vectors">
-    <p style="font-size: 0.9rem; margin-top: 10px;">Pressure gradient concentrated at the orifice entrances</p>
+    <p class="fig-caption">Pressure gradient concentrated at the orifice entrances</p>
   </div>
   <div class="col-md-6 mb-3 text-center">
     <img src="{{ '/assets/images/Ursa3DCFD/PresVolRndr.png' | relative_url }}" class="img-fluid border rounded w-100" style="height: auto; cursor: zoom-in;" alt="Pressure volume rendering">
-    <p style="font-size: 0.9rem; margin-top: 10px;">Pressure volume rendering</p>
+    <p class="fig-caption">Pressure volume rendering</p>
   </div>
   <div class="col-md-6 mb-3 text-center">
     <img src="{{ '/assets/images/Ursa3DCFD/FuelSteam.png' | relative_url }}" class="img-fluid border rounded w-100" style="height: auto; cursor: zoom-in;" alt="Fuel arm streamlines">
-    <p style="font-size: 0.9rem; margin-top: 10px;">Fuel arm streamlines: dead-end recirculation and orifice entry</p>
+    <p class="fig-caption">Fuel arm streamlines: dead-end recirculation and orifice entry</p>
   </div>
   <div class="col-md-6 mb-3 text-center">
     <img src="{{ '/assets/images/Ursa3DCFD/FuelPresDrop.png' | relative_url }}" class="img-fluid border rounded w-100" style="height: auto; cursor: zoom-in;" alt="Fuel orifice entrance">
-    <p style="font-size: 0.9rem; margin-top: 10px;">Fuel orifice entrance: separation along one wall</p>
+    <p class="fig-caption">Fuel orifice entrance: separation along one wall</p>
   </div>
 </div>
 
@@ -102,12 +99,3 @@ technologies: [Spaceclaim, ANSYS Fluent, ANSYS CFD-Post]
   <li>A finer mesh near the impingement zone would be needed to resolve jet breakup and atomization</li>
   <li>Adding a cavitation model would make the pressures at the orifice entrances physically meaningful and improve the discharge coefficient prediction</li>
 </ul>
-
-<br>
-<hr>
-
-<div id="imageModal" class="modal">
-  <span class="close-btn">&times;</span>
-  <img class="modal-content" id="modalImg" onclick="event.stopPropagation()">
-  <div id="caption"></div>
-</div>

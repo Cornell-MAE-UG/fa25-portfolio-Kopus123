@@ -23,6 +23,7 @@
   width: auto;
   max-width: 90%;
   max-height: 90vh;
+  object-fit: contain;
   border-radius: 5px;
   box-shadow: 0 0 20px rgba(255,255,255,0.2);
 }
@@ -79,6 +80,11 @@ a img {
 }
 </style>
 
+<div id="imageModal" class="modal">
+  <span class="close-btn">&times;</span>
+  <img class="modal-content" id="modalImg" alt="Enlarged image">
+</div>
+
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   var modal = document.getElementById("imageModal");
@@ -93,12 +99,10 @@ document.addEventListener("DOMContentLoaded", function() {
     // Skip profile pic and the modal image itself
     if (img.classList.contains('profile-image')) return;
     if (img.id === 'modalImg') return;
+    // Images inside links (project cards) should just follow the link
+    if (img.closest('a')) return;
 
     img.onclick = function(e) {
-      // Prevents link navigation if image is wrapped in <a> tag
-      if (img.parentElement.tagName === 'A') {
-        e.preventDefault();
-      }
       modal.style.display = "flex";
       modalImg.src = this.src;
     }

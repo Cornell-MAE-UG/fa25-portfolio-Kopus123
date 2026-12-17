@@ -19,16 +19,6 @@ published: False
 
 ### 3. Loading Conditions & Materials
 **Material:** <br>
-**Factor of Safety Target:** <br>
-
-<hr>
+**Factor of Safety Target:** <hr>
 
 ### 4. Stress & Displacement Results
-
-<hr>
-
-<div id="imageModal" class="modal">
-  <span class="close-btn">&times;</span>
-  <img class="modal-content" id="modalImg" onclick="event.stopPropagation()">
-  <div id="caption"></div>
-</div>

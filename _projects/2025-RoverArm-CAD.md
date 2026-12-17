@@ -4,6 +4,7 @@ title: 5-DOF Rover Arm CAD Project
 description: CAD Project
 technologies: [Autodesk Fusion]
 image: /assets/images/RoverArmWireframe.jpg
+image_fit: contain
 ---
 
 Over the summer of 2025, I decided to make a few projects to further my skills in the engineering field. One such project was my 5-DOF Rover Arm in Autodesk Fusion 360.

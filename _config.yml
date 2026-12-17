@@ -17,7 +17,7 @@ baseurl                  : "/fa25-portfolio-Kopus123" # Set this to your repo na
 
 # Theme and Style
 theme: jekyll-theme-minimal
-color_scheme: aqua # light/default, dark, or aqua
+# Site colors are set at the top of _sass/custom.scss
 
 sass:
   style: compressed

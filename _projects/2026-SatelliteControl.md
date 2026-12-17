@@ -1,17 +1,19 @@
 ---
 layout: project
-title: Satellite Control Modeling
+title: Satellite Control Modeling (MAE 3260)
 description: Modeling and control of a geosynchronous satellite's velocity, attitude, and ground tracking (MAE 3260 group project).
 permalink: /projects/satellite-control/
 image: /assets/images/SatelliteControl/satellite.jpg
 hide_header_image: true
 technologies: [MAE 3260 System Dynamics]
+coursework_date: 2026-12-11
+narrow: true
 ---
 
 <div style="clear: both;"></div>
 
-<h2 style="text-align: center; font-weight: 800;">Catching Jensen Huang Lacking</h2>
-<p style="text-align: center; font-size: 1.05rem;">By: Rishabh Dholakia, Wasif Atcha, Ahmed Arif, Harrison Cai</p>
+<h2 class="page-subtitle">Catching Jensen Huang Lacking</h2>
+<p>By: Rishabh Dholakia, Wasif Atcha, Ahmed Arif, Harrison Cai</p>
 
 <p><strong>Topic Of Interest: Satellite</strong></p>
 <p><strong>List of MAE 3260 concepts or skills used in this group work:</strong></p>
@@ -199,9 +201,3 @@ J_w - Wheel inertia</p>
 
 <p>V. Á. Pereira and F. de O. Fialho, "Attitude determination and control system simulation for low Earth orbit CubeSats: An implementation of reference generation, control strategies, and data management layers," engrXiv preprint 8500, n.d. [Online]. Available: <a href="https://engrxiv.org/preprint/view/8500/13796">https://engrxiv.org/preprint/view/8500/13796</a>. [Accessed: Dec. 7, 2026].</p>
 <p>R. M. Georgevic, "Mathematical model of the solar radiation force and torques acting on the components of a spacecraft," Jet Propulsion Laboratory, California Institute of Technology, Pasadena, CA, USA, Tech. Memo. 33-494, Oct. 1971.</p>
-
-<div id="imageModal" class="modal">
-  <span class="close-btn">&times;</span>
-  <img class="modal-content" id="modalImg" onclick="event.stopPropagation()">
-  <div id="caption"></div>
-</div>

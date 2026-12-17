@@ -6,15 +6,12 @@ description: "CFD Analysis of LPC's Ursa I Injector"
 technologies: [Spaceclaim, ANSYS Mechanical, ANSYS Fluent, ANSYS CFD-Post]
 ---
 
-<div style="clear: both;"></div>
-
-<div style="position: relative; top: -50px; margin-bottom: -25px;">
+<div class="summary-box">
   <strong>Objective:</strong> Analyze and verify the impingement of the Ursa I injector during a water-only cold flow to identify potential recirculation zones.
   <br>
   <br>
   <em>Note: Hand calculations were performed by the injector designer, so this simulation was used to validate the calculations and geometry.</em>
 </div>
-<hr>
 
 ### 1. Geometry
 <ul>
@@ -50,7 +47,7 @@ technologies: [Spaceclaim, ANSYS Mechanical, ANSYS Fluent, ANSYS CFD-Post]
 <br>
 **Fluid:** Water
   <ul>
-    <li>Planar model in 2D space with a depth of 1m (to simplify hand calcualtions)</li>
+    <li>Planar model in 2D space with a depth of 1m (to simplify hand calculations)</li>
     <li>Uses the pressure based transient solver due to the initial conditions changing the outcome of the final solution</li>
     <li>Used mass flow inlets scaled with the 1m depth of the Fluent solver in 2D and utilized a pressure outlet at 0 Pa gauge pressure to simulate the ambient environment
       <ul>
@@ -64,8 +61,6 @@ technologies: [Spaceclaim, ANSYS Mechanical, ANSYS Fluent, ANSYS CFD-Post]
   </div>
 </div>
 
-<br>
-
 <hr>
 
 ### 4. Results
@@ -78,12 +73,9 @@ technologies: [Spaceclaim, ANSYS Mechanical, ANSYS Fluent, ANSYS CFD-Post]
     <li>The hand calculated pressure drop was about 230 psi, which indicates the unreliability of the pressure in this specific simulation</li>
     <li>The pressure in the combustion chamber is less than atmospheric pressure, which also leads to doubt for the accuracy of the pressure drop</li>
   </ul>
-  </li><li>Streamlines found some odd behavior of the axial properllant curving back up towards the fuel orifice due to the lower pressure in that region; might affect combustion in a real world flow</li>
+  </li><li>Streamlines found some odd behavior of the axial propellant curving back up towards the fuel orifice due to the lower pressure in that region; might affect combustion in a real world flow</li>
 </ul>
 
-<br>
-
-<br>
 <div class="row justify-content-center mt-4">
   
   <div class="col-md-12 mb-4 text-center">
@@ -106,6 +98,7 @@ technologies: [Spaceclaim, ANSYS Mechanical, ANSYS Fluent, ANSYS CFD-Post]
 </div>
 
 <hr>
+
 ### 5. Reflection
 <ul>
   <li>This 2D sim fulfilled two primary objectives: learning and low-cost initial simulation
@@ -121,13 +114,3 @@ technologies: [Spaceclaim, ANSYS Mechanical, ANSYS Fluent, ANSYS CFD-Post]
       <li>Using the calculation that the discharge coefficient is actual mass flow divided by theoretical mass flow, and by also using the relationship that mass flow is directly proportional to velocity for incompressible fluids, the coefficient of discharge can be calculated by dividing actual orifice velocity by the calculated free stream velocity.</li>
       <li>The velocity in the orifice was calculated as 39.94 m/s and in fluent as 33.51 m/s, implying a coefficient of discharge of .839. This value significantly exceeds the predicted value of ~.6 for a sharp bend, so I think that the 2d physics for this simulation cannot capture the discharge coefficient properly due to a 3D orifice choking the flow from the entire circumference rather than just a point</li>
 </ul>
-
-<br>
-<hr>
-
-<div id="imageModal" class="modal">
-  <span class="close-btn">&times;</span>
-  <img class="modal-content" id="modalImg" onclick="event.stopPropagation()">
-  <div id="caption"></div>
-</div>
-

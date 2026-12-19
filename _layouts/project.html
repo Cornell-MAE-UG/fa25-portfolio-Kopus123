@@ -2,7 +2,7 @@
 layout: default
 ---
 
-{% if page.narrow %}<div class="narrow-page">{% endif %}
+{% if page.narrow %}<div class="narrow-page">{% endif %}{% if page.fig_column %}<div class="fig-column">{% endif %}
 <h1>{{ page.title }}</h1>
 
 {% if page.image and page.hide_header_image != true %}
@@ -31,4 +31,8 @@ layout: default
     <i class="bi bi-arrow-left-circle-fill"></i> {{ back_label }}
   </a>
 </div>
-{% if page.narrow %}</div>{% endif %}
+{% if page.fig_column %}</div>{% endif %}{% if page.narrow %}</div>{% endif %}
+{% if page.math %}
+<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+{% endif %}

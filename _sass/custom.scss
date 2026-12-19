@@ -656,3 +656,46 @@ a.project-card:hover {
   line-height: 1.35;
   text-wrap: balance;
 }
+
+/* Launch card for an interactive simulation (satellite page) */
+.sim-launch {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin: 1.25rem 0 1.75rem;
+}
+.sim-launch-img { display: block; background: #070d19; }
+.sim-launch-img img { display: block; width: 100%; height: auto; transition: opacity .15s ease; }
+.sim-launch-img:hover img { opacity: .9; }
+.sim-launch-body { padding: 0.9rem 1.1rem 1.1rem; border-top: 3px solid var(--accent); }
+.sim-launch-title { font-family: 'Merriweather', serif; font-weight: 700; color: var(--teal); margin: 0 0 0.35rem; }
+.sim-launch-body p { margin-bottom: 0.6rem; }
+.sim-launch-btn {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.45rem 1rem;
+  border-radius: 7px;
+}
+.sim-launch-btn:hover { background: var(--accent); }
+
+/* Full-width page whose report figures keep the size they were drawn for (satellite page) */
+.fig-column div[style*="margin: 18px 0"] {
+  max-width: 700px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Numbered equations: (n) sits at the right edge of the figure column */
+.eqn { position: relative; padding-right: 2.8em; padding-left: 2.8em; }
+.eqn::after {
+  content: attr(data-n);
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  font-family: 'Merriweather', serif; font-size: 0.95rem; color: var(--soft);
+}
+.eqn mjx-container[display="true"] { margin: 0 !important; }
+.fig-column .fig-caption { max-width: 700px; margin-left: auto; margin-right: auto; }

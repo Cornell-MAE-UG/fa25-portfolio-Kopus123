@@ -3,7 +3,7 @@ layout: project
 title: Fluids Dissection (MAE 3230)
 description: Dissection of a keg fan and the fluid mechanics behind how it works.
 permalink: /projects/fluid-mechanical-dissection/
-image: /assets/images/FluidMechDissection/keg_fan.svg
+image: /assets/images/FluidMechDissection/keg_fan.jpg
 hide_header_image: true
 coursework_date: 2026-11-02
 ---

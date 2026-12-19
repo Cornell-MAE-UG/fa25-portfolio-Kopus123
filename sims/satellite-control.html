@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEO Satellite Attitude Control Sandbox (MAE 3260)</title>
+  <style>
+    /* =========================================================================
+       SCOPED STYLES (prefix: .sat-sb-) — ZERO EXTERNAL DEPENDENCIES
+       ========================================================================= */
+    .sat-sb-root {
+      --sat-sb-bg: #070d19;
+      --sat-sb-surface: #0f172a;
+      --sat-sb-surface-2: #162238;
+      --sat-sb-border: #22314a;
+      --sat-sb-border-bright: #33486b;
+      --sat-sb-text: #e2e8f0;
+      --sat-sb-muted: #94a3b8;
+      --sat-sb-cyan: #38bdf8;
+      --sat-sb-emerald: #34d399;
+      --sat-sb-amber: #f59e0b;
+      --sat-sb-red: #f87171;
+      --sat-sb-violet: #a78bfa;
+      --sat-sb-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --sat-sb-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sat-sb-radius: 10px;
+
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 16px;
+      background: var(--sat-sb-bg);
+      color: var(--sat-sb-text);
+      font-family: var(--sat-sb-font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sat-sb-root *, .sat-sb-root *::before, .sat-sb-root *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #070d19;
+    }
+
+    /* Top Bar */
+    .sat-sb-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--sat-sb-border);
+    }
+
+    .sat-sb-eyebrow {
+      font-family: var(--sat-sb-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sat-sb-cyan);
+      margin-bottom: 3px;
+    }
+
+    .sat-sb-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+
+    .sat-sb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .sat-sb-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--sat-sb-border-bright);
+      margin: 0 3px;
+    }
+
+    /* Buttons */
+    .sat-sb-btn {
+      appearance: none;
+      border: 1px solid var(--sat-sb-border-bright);
+      background: var(--sat-sb-surface-2);
+      color: var(--sat-sb-text);
+      font-family: var(--sat-sb-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .sat-sb-btn:hover {
+      border-color: var(--sat-sb-cyan);
+      color: #ffffff;
+      background: #1d2d4a;
+    }
+
+    .sat-sb-btn-primary {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: var(--sat-sb-cyan);
+    }
+
+    .sat-sb-btn-primary:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #e0f2fe;
+    }
+
+    .sat-sb-btn-amber {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: var(--sat-sb-amber);
+    }
+
+    .sat-sb-btn-amber:hover {
+      background: rgba(245, 158, 11, 0.26);
+      color: #fef3c7;
+    }
+
+    .sat-sb-btn-active {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: var(--sat-sb-emerald);
+    }
+
+    /* KPI Strip */
+    .sat-sb-kpis {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 1080px) {
+      .sat-sb-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .sat-sb-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .sat-sb-kpi {
+      background: var(--sat-sb-surface);
+      border: 1px solid var(--sat-sb-border);
+      border-radius: var(--sat-sb-radius);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sat-sb-kpi-lbl {
+      font-family: var(--sat-sb-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sat-sb-muted);
+    }
+
+    .sat-sb-kpi-val {
+      font-family: var(--sat-sb-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.25;
+    }
+
+    .sat-sb-kpi-sub {
+      font-family: var(--sat-sb-mono);
+      font-size: 10.5px;
+      color: var(--sat-sb-muted);
+    }
+
+    .sat-sb-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--sat-sb-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-top: 2px;
+    }
+
+    .sat-sb-badge-ok {
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--sat-sb-emerald);
+    }
+
+    .sat-sb-badge-warn {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: var(--sat-sb-amber);
+    }
+
+    .sat-sb-badge-sat {
+      background: rgba(248, 113, 113, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: var(--sat-sb-red);
+    }
+
+    /* Main Grid: Left 3D Scene, Right Telemetry Plots */
+    .sat-sb-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1020px) {
+      .sat-sb-main-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .sat-sb-card {
+      background: var(--sat-sb-surface);
+      border: 1px solid var(--sat-sb-border);
+      border-radius: var(--sat-sb-radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sat-sb-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--sat-sb-border);
+      background: rgba(22, 34, 56, 0.72);
+    }
+
+    .sat-sb-card-title {
+      margin: 0;
+      font-family: var(--sat-sb-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #f1f5f9;
+    }
+
+    .sat-sb-card-meta {
+      font-family: var(--sat-sb-mono);
+      font-size: 10px;
+      color: var(--sat-sb-muted);
+    }
+
+    /* 3D Scene Container */
+    .sat-sb-scene-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 390px;
+      background: radial-gradient(circle at 50% 28%, #0e1a33 0%, #060b16 100%);
+      overflow: hidden;
+    }
+
+    .sat-sb-scene-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .sat-sb-scene-canvas:active { cursor: grabbing; }
+
+    .sat-sb-hud-tl {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      pointer-events: none;
+      font-family: var(--sat-sb-mono);
+      font-size: 11px;
+      color: #e2e8f0;
+      background: rgba(7, 13, 25, 0.76);
+      border: 1px solid rgba(51, 72, 107, 0.7);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .sat-sb-hud-tr {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      pointer-events: none;
+      font-family: var(--sat-sb-mono);
+      font-size: 10px;
+      color: #94a3b8;
+      background: rgba(7, 13, 25, 0.76);
+      border: 1px solid rgba(51, 72, 107, 0.7);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    /* Unclipped Legend */
+    .sat-sb-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      padding: 9px 13px;
+      border-top: 1px solid var(--sat-sb-border);
+      background: #0a1222;
+      font-family: var(--sat-sb-mono);
+      font-size: 10.5px;
+      line-height: 1.4;
+      color: #cbd5e1;
+    }
+
+    .sat-sb-leg {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .sat-sb-swatch {
+      width: 11px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Right Telemetry Plots Stack */
+    .sat-sb-plots-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sat-sb-plot-wrap {
+      padding: 8px 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sat-sb-plot {
+      display: block;
+      width: 100%;
+      height: 190px;
+    }
+
+    /* Compact Control Deck */
+    .sat-sb-deck {
+      background: var(--sat-sb-surface);
+      border: 1px solid var(--sat-sb-border);
+      border-radius: var(--sat-sb-radius);
+      overflow: hidden;
+    }
+
+    .sat-sb-deck-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px 18px;
+      padding: 13px 15px;
+    }
+
+    @media (max-width: 1020px) {
+      .sat-sb-deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .sat-sb-deck-grid { grid-template-columns: 1fr; }
+    }
+
+    .sat-sb-ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sat-sb-ctrl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .sat-sb-lbl {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .sat-sb-val {
+      font-family: var(--sat-sb-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sat-sb-cyan);
+    }
+
+    .sat-sb-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #22314a;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .sat-sb-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--sat-sb-cyan);
+      border: 2px solid #070d19;
+      cursor: pointer;
+    }
+
+    .sat-sb-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--sat-sb-cyan);
+      border: 2px solid #070d19;
+      cursor: pointer;
+    }
+
+    .sat-sb-mode-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #0a1222;
+      padding: 3px;
+      border-radius: 7px;
+      border: 1px solid var(--sat-sb-border);
+    }
+
+    .sat-sb-mode-seg button {
+      border: none;
+      background: transparent;
+      color: var(--sat-sb-muted);
+      font-family: var(--sat-sb-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 5px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .sat-sb-mode-seg button.is-active {
+      background: rgba(56, 189, 248, 0.2);
+      color: #f8fafc;
+    }
+
+    /* ---- layout with persistent model rail ---- */
+    .sat-sb-layout { display: grid; grid-template-columns: 365px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .sat-sb-content { min-width: 0; }
+    .sat-sb-model {
+      position: sticky; top: 12px; max-height: calc(100vh - 24px);
+      display: flex; flex-direction: column; overflow: hidden;
+      background: var(--sat-sb-surface); border: 1px solid var(--sat-sb-border); border-radius: var(--sat-sb-radius);
+    }
+    .sat-sb-model-head { padding: 12px 14px 0; }
+    .sat-sb-model-tabs { display: flex; gap: 2px; padding: 10px 10px 0; border-bottom: 1px solid var(--sat-sb-border); }
+    .sat-sb-model-tabs button {
+      flex: 1; border: 0; background: none; color: var(--sat-sb-muted); font-family: var(--sat-sb-mono);
+      font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      padding: 8px 4px 9px; cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .sat-sb-model-tabs button.is-active { color: #f8fafc; border-bottom-color: var(--sat-sb-cyan); }
+    .sat-sb-model-body { overflow-y: auto; padding: 4px 14px 14px; scrollbar-width: thin; scrollbar-color: #33486b transparent; }
+    .sat-sb-model-body section { display: none; }
+    .sat-sb-model-body section.is-active { display: block; }
+    .sat-sb-model h4 {
+      margin: 14px 0 6px; font-family: var(--sat-sb-mono); font-size: 10.5px; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--sat-sb-cyan); font-weight: 600;
+    }
+    .sat-sb-model p { margin: 6px 0; font-size: 12px; line-height: 1.5; color: var(--sat-sb-muted); }
+    .sat-sb-alist { list-style: none; margin: 0; padding: 0; counter-reset: a; }
+    .sat-sb-alist li {
+      position: relative; padding: 5px 0 5px 26px; font-size: 12px; line-height: 1.45; color: var(--sat-sb-text);
+      border-bottom: 1px solid rgba(34, 49, 74, .7);
+    }
+    .sat-sb-alist li:last-child { border-bottom: 0; }
+    .sat-sb-alist li::before {
+      counter-increment: a; content: counter(a); position: absolute; left: 0; top: 6px; width: 18px; height: 18px;
+      border-radius: 4px; background: rgba(56, 189, 248, .14); color: var(--sat-sb-cyan);
+      font: 600 10px/18px var(--sat-sb-mono); text-align: center;
+    }
+    .sat-sb-alist.srp li::before { background: rgba(251, 146, 60, .15); color: #fdba74; }
+    .sat-sb-eq {
+      font-family: "Cambria Math", Cambria, "STIX Two Math", "Times New Roman", serif; font-size: 15px; line-height: 1.9;
+      color: #f1f5f9; background: #0a1222; border: 1px solid var(--sat-sb-border); border-left: 3px solid var(--sat-sb-cyan);
+      border-radius: 6px; padding: 7px 10px; margin: 6px 0; overflow-x: auto; white-space: nowrap;
+    }
+    .sat-sb-eq.own { border-left-color: #fb923c; }
+    .sat-sb-eq .d1, .sat-sb-eq .d2 { position: relative; display: inline-block; line-height: 1; }
+    .sat-sb-eq .d1::after, .sat-sb-eq .d2::after {
+      position: absolute; left: 50%; top: -0.38em; transform: translateX(-40%);
+      font-family: "Times New Roman", serif; font-style: normal; font-size: .9em; line-height: 1;
+    }
+    .sat-sb-eq .d1::after { content: "\02D9"; }
+    .sat-sb-eq .d2::after { content: "\00A8"; }
+    .sat-sb-eq small { display: block; font-family: var(--sat-sb-font); font-size: 10.5px; line-height: 1.35; color: var(--sat-sb-muted); white-space: normal; }
+    .sat-sb-eq i { font-style: italic; }
+    .sat-sb-frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.2; font-size: .92em; margin: 0 .12em; }
+    .sat-sb-frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 .25em; }
+    .sat-sb-frac > span:last-child { padding: 0 .25em; }
+    .sat-sb-pill {
+      display: inline-block; font: 600 9.5px/1.7 var(--sat-sb-mono); letter-spacing: .05em; text-transform: uppercase;
+      padding: 0 6px; border-radius: 4px; background: rgba(56, 189, 248, .14); color: var(--sat-sb-cyan); margin-right: 4px;
+    }
+    .sat-sb-pill.ext { background: rgba(245, 158, 11, .15); color: #fbbf24; }
+    .sat-sb-back { display: inline-block; margin-bottom: 8px; font-family: var(--sat-sb-mono); font-size: 11.5px; color: var(--sat-sb-cyan); text-decoration: none; }
+    .sat-sb-back:hover { color: #f8fafc; text-decoration: underline; }
+    .sat-sb-byline { font-size: 11.5px; color: var(--sat-sb-muted); margin-top: 3px; }
+    .sat-sb-deck-sub {
+      grid-column: 1 / -1; margin: 4px 0 -4px; font-family: var(--sat-sb-mono); font-size: 10px; letter-spacing: .08em;
+      text-transform: uppercase; color: #fdba74; border-top: 1px solid var(--sat-sb-border); padding-top: 12px;
+    }
+    .sat-sb-deck-sub.cyan { color: var(--sat-sb-cyan); }
+    .sat-sb-ctrl.is-off { opacity: .4; }
+    .sat-sb-kpi-val { white-space: nowrap; }
+    .sat-sb-note { font-family: var(--sat-sb-mono); font-size: 10.5px; color: var(--sat-sb-muted); line-height: 1.5; }
+    .sat-sb-note b { color: #fdba74; font-weight: 600; }
+    @media (max-width: 1200px) {
+      .sat-sb-layout { grid-template-columns: 1fr; }
+      .sat-sb-model { position: static; max-height: none; }
+      .sat-sb-model-body { max-height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sat-sb-root">
+    <!-- TOP BAR -->
+    <header class="sat-sb-topbar">
+      <div>
+        <a class="sat-sb-back" href="../projects/satellite-control/">&larr; Back to the report</a>
+        <div class="sat-sb-eyebrow">Cornell MAE 3260 · 2D GEO Attitude Control</div>
+        <h1 class="sat-sb-title">Geosynchronous Satellite Pointing &amp; Reaction-Wheel Sandbox</h1>
+        <div class="sat-sb-byline">Group project: Rishabh Dholakia, Wasif Atcha, Ahmed Arif, Harrison Cai</div>
+      </div>
+      <div class="sat-sb-actions">
+        <button id="sat-sb-btn-play" class="sat-sb-btn sat-sb-btn-primary" type="button">Pause</button>
+        <button id="sat-sb-btn-reset" class="sat-sb-btn sat-sb-btn-amber" type="button">Reset / Replay Step</button>
+        <span class="sat-sb-divider" aria-hidden="true"></span>
+        <button id="sat-sb-pre-nom" class="sat-sb-btn sat-sb-btn-active" type="button">Report Design</button>
+        <button id="sat-sb-pre-std" class="sat-sb-btn" type="button">Standard PID</button>
+        <button id="sat-sb-pre-under" class="sat-sb-btn" type="button">Low Damping (&zeta; = 0.4)</button>
+        <button id="sat-sb-pre-sat" class="sat-sb-btn" type="button">Torque Saturation</button>
+        <button id="sat-sb-pre-inertia" class="sat-sb-btn" type="button">Inertia +30%</button>
+        <button id="sat-sb-pre-wheel" class="sat-sb-btn" type="button">Wheel Near Max RPM</button>
+      </div>
+    </header>
+  <div class="sat-sb-layout">
+  <aside class="sat-sb-model" aria-label="Model, assumptions and equations">
+    <div class="sat-sb-model-head">
+      <div class="sat-sb-eyebrow">Model behind the simulation</div>
+    </div>
+    <nav class="sat-sb-model-tabs" role="tablist">
+      <button type="button" class="is-active" data-tab="assume">Assumptions</button>
+      <button type="button" data-tab="ode">ODEs</button>
+      <button type="button" data-tab="srp">Disturbance</button>
+      <button type="button" data-tab="gains">Gains</button>
+    </nav>
+    <div class="sat-sb-model-body">
+
+      <section class="is-active" data-sec="assume">
+        <h4>Orbit and dynamics</h4>
+        <ol class="sat-sb-alist">
+          <li>Circular orbit at <i>h</i> = 35,786 km (geosynchronous, equatorial)</li>
+          <li>The translational and rotational velocities are decoupled</li>
+          <li>2D single-axis rotation</li>
+          <li>Constant satellite mass and moment of inertia, fixed orbital radius (LTI system)</li>
+          <li>Satellite and target positions are known; guidance supplies &theta;<sub>ref</sub></li>
+          <li>The target moves slowly relative to the closed-loop time constant</li>
+        </ol>
+        <h4>Solar radiation disturbance</h4>
+        <ol class="sat-sb-alist srp">
+          <li>Light reflected off the solar panels does not diffuse</li>
+          <li>Panels absorb 85% of light and reflect 15%</li>
+          <li>Distance from the sun is always 1 AU = 149,597,893 km</li>
+          <li>Tangential (drag) force from solar radiation is negligible</li>
+          <li>Planar 2D (XY plane)</li>
+          <li>Rigid body with constant inertia</li>
+          <li>Solar radiation is the only disturbance; gravitational waves, magnetic torques, and all other disturbances (including sensor noise) are negligible</li>
+          <li>Constant solar flux</li>
+          <li>No eclipses (never behind Earth's shadow)</li>
+          <li>Only the front face is lit (no forces on the back of the panels)</li>
+          <li>Force acts at a single center of pressure</li>
+          <li>Incidence angle depends only on the satellite's orbital position</li>
+        </ol>
+        <h4>Added for this simulation</h4>
+        <p><span class="sat-sb-pill">solver</span>Fixed-step RK4, &Delta;<i>t</i> = 0.01 s, 30 s per run.</p>
+        <p><span class="sat-sb-pill">inputs</span><i>S</i>, <i>r</i>, and &psi;<sub>o</sub> have no numerical values in the report, so they are adjustable.</p>
+        <p><span class="sat-sb-pill">wheel</span>The report does not give <i>J</i><sub>w</sub>, so <i>J</i><sub>w</sub> = 0.03 kg&middot;m&sup2; is chosen: 18.8 N&middot;m&middot;s at a 6000 rpm limit, a small-to-medium wheel, so the limit is reachable within a few orbits. Wheel speed is &omega;<sub>w</sub> = <i>h</i><sub>w</sub>/<i>J</i><sub>w</sub>, and the wheel in the scene spins at that true speed up to 60 rpm. Faster than that a screen cannot show the motion, so the drawn spin is slowed (capped at 100 rpm) while motion blur and the rpm label show the true speed. The starting speed is adjustable (default 0 rpm).</p>
+        <p><span class="sat-sb-pill">buildup</span>Because the panels are body-fixed, only the front face is lit, and cos&sup2;&psi; is applied over the whole orbit, the solar torque never changes sign, so the wheel's momentum grows every orbit. On a real GEO satellite the arrays track the sun, so most of this torque cycles and cancels over an orbit.</p>
+        <p><span class="sat-sb-pill">wheel limit</span>At &plusmn;6000 rpm (&plusmn;18.8 N&middot;m&middot;s) the wheel cannot spin up further, so it delivers no bus torque in that direction. Solar torque fills the wheel over many orbits, which is why it must be dumped.</p>
+        <p><span class="sat-sb-pill">display</span>The Earth is drawn nearly flat, matching the flat-Earth approximation (at 10 km the curved and flat pointing angles differ by under 0.0001%). Land is illustrative, not a real map. Angles in the 3D scene are magnified by a constant factor (shown in the scene) so a 0.016&deg; turn is visible. Timing and shape are exact; every number and plot is unscaled.</p>
+        <p><span class="sat-sb-pill">start</span>Each run starts with the integrator already cancelling &tau;<sub>d</sub>, as if the satellite had been holding its previous target.</p>
+        <p><span class="sat-sb-pill ext">extension</span>Wheel torque saturation (with anti-windup) is optional and off by default. The report did not model saturation.</p>
+      </section>
+
+      <section data-sec="ode">
+        <h4>Rotation, open loop</h4>
+        <div class="sat-sb-eq own"><i>J</i>&thinsp;<span class="d2">&theta;</span> = &minus;<i>J</i><sub>w</sub>&thinsp;<span class="d1">&omega;</span><sub>w</sub> + &tau;<sub>d</sub></div>
+        <h4>Reaction wheel, from the Euler equations</h4>
+        <div class="sat-sb-eq own"><small>For single-axis rotation the term &omega;<sub>sz</sub> &times; (<i>J</i><sub>sz</sub>&omega;<sub>sz</sub> + <i>h</i><sub>wz</sub>) is zero</small>
+          <i>T</i><sub>w</sub> = <span class="sat-sb-frac"><span><i>dh</i><sub>w</sub></span><span><i>dt</i></span></span> = <i>J</i><sub>w</sub>&thinsp;<span class="d1">&omega;</span><sub>w</sub><br>
+          &rArr;&ensp; <i>J</i><sub>sz</sub>&thinsp;<span class="d1">&omega;</span><sub>sz</sub> = <i>T</i><sub>dz</sub> &minus; <i>J</i><sub>w</sub>&thinsp;<span class="d1">&omega;</span><sub>w</sub></div>
+        <h4>Rotation, closed loop (internal-feedback PID)</h4>
+        <div class="sat-sb-eq own"><small>Integral on the tracking error; proportional and derivative on the measured angle and rate</small>
+          <i>J</i>&thinsp;<span class="d2">&theta;</span> = <i>K</i><sub>i</sub>&int;(&theta;<sub>ref</sub> &minus; &theta;)&thinsp;<i>dt</i> &minus; <i>K</i><sub>p</sub>&theta; &minus; <i>K</i><sub>d</sub><span class="d1">&theta;</span> + &tau;<sub>d</sub></div>
+        <h4>Comparison: standard PID</h4>
+        <div class="sat-sb-eq"><small>Proportional and integral on the error <i>e</i> = &theta;<sub>ref</sub> &minus; &theta;, derivative on the rate. Adds a zero at &minus;<i>K</i><sub>i</sub>/<i>K</i><sub>p</sub></small>
+          <i>J</i>&thinsp;<span class="d2">&theta;</span> = <i>K</i><sub>p</sub><i>e</i> + <i>K</i><sub>i</sub>&int;<i>e</i>&thinsp;<i>dt</i> &minus; <i>K</i><sub>d</sub><span class="d1">&theta;</span> + &tau;<sub>d</sub></div>
+        <h4>Translation</h4>
+        <div class="sat-sb-eq own"><i>m</i>&thinsp;<span class="d1"><i>v</i></span> = <i>F</i> + <i>F</i><sub>d</sub><br>
+          <i>m</i>&thinsp;<span class="d1"><i>v</i></span> = <i>K</i><sub>iv</sub>&int;(<i>v</i><sub>ref</sub> &minus; <i>v</i>)&thinsp;<i>dt</i><br>
+          &emsp;&emsp;+ <i>K</i><sub>v</sub>(<i>v</i><sub>ref</sub> &minus; <i>v</i>) + <i>F</i><sub>d</sub></div>
+        <p><i>v</i><sub>ref</sub> = 3.075 km/s. Translation is decoupled from attitude, and the report focuses its tuning on the attitude loop, so this sandbox simulates attitude only.</p>
+        <h4>State space (5 states)</h4>
+        <div class="sat-sb-eq"><i>x</i> = [&thinsp;&theta;,&ensp;<span class="d1">&theta;</span>,&ensp;&int;(&theta;<sub>r</sub> &minus; &theta;)<i>dt</i>,&ensp;<i>v</i>,&ensp;&int;(<i>v</i><sub>r</sub> &minus; <i>v</i>)<i>dt</i>&thinsp;]<sup>T</sup><br><span class="d1"><i>x</i></span> = <i>Ax</i> + <i>Bu</i></div>
+        <h4>Reference attitude</h4>
+        <div class="sat-sb-eq"><small>&beta; = <i>s</i>/<i>R</i><sub>E</sub> is the target's angle from the sub-satellite point</small>
+          &theta;<sub>r</sub> = atan2(<i>R</i><sub>e</sub> sin&thinsp;&beta;,&ensp;<i>R</i><sub>s</sub> &minus; <i>R</i><sub>e</sub> cos&thinsp;&beta;)</div>
+        <p><i>R</i><sub>e</sub> = 6378 km, <i>R</i><sub>s</sub> = 42,164 km, so a 10 km sweep is a 0.016&deg; step.</p>
+      </section>
+
+      <section data-sec="srp">
+        <h4>Normal force from solar radiation</h4>
+        <div class="sat-sb-eq own"><i>P</i><sub>N</sub> = <i>F</i><sub>N</sub>[&thinsp;(1 + &beta;&gamma;)cos<sup>2</sup>&theta; + <span class="sat-sb-frac"><span>2&gamma;</span><span>3</span></span>(1 &minus; &beta;)cos&thinsp;&theta;&thinsp;]<br>&tau; = <i>r</i>&thinsp;<i>P</i><sub>N</sub></div>
+        <p>&beta; is the fraction of photons reflected specularly (= 1), &gamma; the fraction reflected (= 0.15), and &theta; the angle of the incoming rays.</p>
+        <h4>Substituting &beta; = 1, &gamma; = 0.15 (&theta; &rarr; &psi;)</h4>
+        <div class="sat-sb-eq own"><i>P</i><sub>N</sub> = 1.15&thinsp;<i>F</i><sub>N</sub>&thinsp;cos<sup>2</sup>&psi;,&ensp; &tau; = 1.15&thinsp;<i>r</i>&thinsp;<i>F</i><sub>N</sub>&thinsp;cos<sup>2</sup>&psi;</div>
+        <div class="sat-sb-eq own"><small><i>S</i> is the surface area hit by solar radiation; at 1 AU the coefficient is about 4.57 &times; 10<sup>&minus;6</sup> N/m&sup2;</small>
+          <i>F</i><sub>N</sub> = <span class="sat-sb-frac"><span><i>K</i><sub>SRP</sub></span><span><i>r</i><sub>sp</sub><sup>2</sup></span></span><i>S</i></div>
+        <div class="sat-sb-eq own">&psi; = &omega;<sub>o</sub><i>t</i> + &psi;<sub>o</sub>,&ensp; &omega;<sub>o</sub> &asymp; 7.29 &times; 10<sup>&minus;5</sup> rad/s</div>
+        <h4>Disturbance torque</h4>
+        <div class="sat-sb-eq own">&tau;<sub>d</sub> = 1.15&thinsp;<i>r</i>&thinsp;<i>F</i><sub>N</sub>&thinsp;cos<sup>2</sup>(&omega;<sub>o</sub><i>t</i> + &psi;<sub>o</sub>)</div>
+        <h4>Final ODE for the satellite</h4>
+        <div class="sat-sb-eq own"><i>J</i><sub>z</sub>&thinsp;<span class="d1">&omega;</span><sub>z</sub> = 1.15&thinsp;<i>r</i>&thinsp;<i>F</i><sub>N</sub>&thinsp;cos<sup>2</sup>(&omega;<sub>o</sub><i>t</i> + &psi;<sub>o</sub>) &minus; <i>J</i><sub>w</sub>&thinsp;<span class="d1">&omega;</span><sub>w</sub></div>
+        <p><i>r</i> is the distance from the center of mass to the center of pressure. It would be zero if the two coincided, but the model does not assume that.</p>
+      </section>
+
+      <section data-sec="gains">
+        <h4>Closed-loop transfer functions</h4>
+        <div class="sat-sb-eq"><span class="sat-sb-frac"><span>&Theta;</span><span>&Theta;<sub>0</sub></span></span> = <span class="sat-sb-frac"><span><i>K</i><sub>I</sub></span><span><i>Js</i><sup>3</sup> + <i>K</i><sub>D</sub><i>s</i><sup>2</sup> + <i>K</i><sub>P</sub><i>s</i> + <i>K</i><sub>I</sub></span></span><br>
+          <span class="sat-sb-frac"><span>&Theta;</span><span>&tau;<sub>d</sub></span></span> = <span class="sat-sb-frac"><span><i>s</i></span><span><i>Js</i><sup>3</sup> + <i>K</i><sub>D</sub><i>s</i><sup>2</sup> + <i>K</i><sub>P</sub><i>s</i> + <i>K</i><sub>I</sub></span></span></div>
+        <p>No finite zeros, and zero steady-state error for a constant disturbance.</p>
+        <h4>Dominant-pole design</h4>
+        <div class="sat-sb-eq"><span class="sat-sb-frac"><span>&Theta;</span><span>&Theta;<sub>0</sub></span></span> &asymp; <span class="sat-sb-frac"><span><i>J</i>&omega;<sub>n</sub><sup>2</sup>&middot;<i>p</i></span><span><i>J</i>(<i>s</i><sup>2</sup> + 2&zeta;&omega;<sub>n</sub><i>s</i> + &omega;<sub>n</sub><sup>2</sup>)(<i>s</i> + <i>p</i>)</span></span><br><span class="sat-sb-frac"><span>5</span><span><i>p</i></span></span> &lt; <span class="sat-sb-frac"><span>1</span><span>&zeta;&omega;<sub>n</sub></span></span></div>
+        <div class="sat-sb-eq"><i>K</i><sub>I</sub> = <i>J</i>&omega;<sub>n</sub><sup>2</sup><i>p</i><br><i>K</i><sub>P</sub> = <i>J</i>(2&zeta;&omega;<sub>n</sub><i>p</i> + &omega;<sub>n</sub><sup>2</sup>)<br><i>K</i><sub>D</sub> = <i>J</i>(<i>p</i> + 2&zeta;&omega;<sub>n</sub>)</div>
+        <h4>Report design point</h4>
+        <p>MO &lt; 3% &rArr; &zeta; &gt; 0.75, and <i>t</i><sub>s</sub> &lt; 10 s &rArr; &omega;<sub>n</sub> &gt; 0.44 rad/s.</p>
+        <div class="sat-sb-eq">&zeta; = 0.9,&ensp; &omega;<sub>n</sub> = 0.5,&ensp; <i>p</i> = 3<br>
+          <i>K</i><sub>I</sub> = 0.75<i>J</i>,&ensp; <i>K</i><sub>P</sub> = 2.95<i>J</i>,&ensp; <i>K</i><sub>D</sub> = 3.9<i>J</i></div>
+        <p>With <i>J</i> = 5000 kg&middot;m&sup2;: <i>K</i><sub>p</sub> = 14,750, <i>K</i><sub>i</sub> = 3,750, <i>K</i><sub>d</sub> = 19,500. The "Report Design" preset loads exactly these.</p>
+        <div class="sat-sb-note" id="sat-sb-poles"></div>
+      </section>
+
+    </div>
+  </aside>
+
+  <div class="sat-sb-content">
+
+
+    <!-- LIVE METRICS STRIP -->
+    <section class="sat-sb-kpis" aria-label="Live Closed-Loop Telemetry">
+      <div class="sat-sb-kpi">
+        <span class="sat-sb-kpi-lbl">Overshoot</span>
+        <span id="sat-sb-kpi-os" class="sat-sb-kpi-val">0.00%</span>
+        <span class="sat-sb-kpi-sub">Spec: &lt; 3%</span>
+      </div>
+      <div class="sat-sb-kpi">
+        <span class="sat-sb-kpi-lbl">Settling Time (2%)</span>
+        <span id="sat-sb-kpi-ts" class="sat-sb-kpi-val">—</span>
+        <span class="sat-sb-kpi-sub">Spec: &lt; 10 s</span>
+      </div>
+      <div class="sat-sb-kpi">
+        <span class="sat-sb-kpi-lbl">Ground Error</span>
+        <span id="sat-sb-kpi-err" class="sat-sb-kpi-val">10.00 km</span>
+        <span id="sat-sb-kpi-err-deg" class="sat-sb-kpi-sub">0.0000°</span>
+      </div>
+      <div class="sat-sb-kpi">
+        <span class="sat-sb-kpi-lbl">Peak Torque |τ<sub>w</sub>|</span>
+        <span id="sat-sb-kpi-tau" class="sat-sb-kpi-val">0.000 N·m</span>
+        <span id="sat-sb-kpi-tau-lim" class="sat-sb-kpi-sub">Limit: ±1.00 N·m</span>
+      </div>
+      <div class="sat-sb-kpi">
+        <span class="sat-sb-kpi-lbl">Wheel Momentum h<sub>w</sub></span>
+        <span id="sat-sb-kpi-hw" class="sat-sb-kpi-val">0.000 N·m·s</span>
+        <span id="sat-sb-kpi-hw-rpm" class="sat-sb-kpi-sub">absorbed by the wheel</span>
+      </div>
+      <div class="sat-sb-kpi">
+        <span class="sat-sb-kpi-lbl">Actuator Status</span>
+        <div id="sat-sb-kpi-sat" class="sat-sb-badge sat-sb-badge-ok">LINEAR</div>
+        <span id="sat-sb-kpi-time" class="sat-sb-kpi-sub">t = 0.00 s</span>
+      </div>
+    </section>
+
+    <!-- MAIN GRID: 3D SCENE + LIVE PLOTS -->
+    <div class="sat-sb-main-grid">
+      <!-- 3D EQUATORIAL SCENE -->
+      <section class="sat-sb-card">
+        <div class="sat-sb-card-head">
+          <h2 class="sat-sb-card-title">3D Equatorial Scene — Cutaway Bus &amp; Convex Earth Limb</h2>
+          <span class="sat-sb-card-meta">Drag to orbit the view (360° around, 0–35° tilt) · the physics stays in the equatorial plane</span>
+        </div>
+        <div class="sat-sb-scene-wrap">
+          <canvas id="sat-sb-canvas-3d" class="sat-sb-scene-canvas"></canvas>
+          <div class="sat-sb-hud-tl">
+            <span id="sat-sb-hud-ang">θ = +0.0000° | θ_ref = +0.0160°</span>
+            <span id="sat-sb-hud-err">θ_e = +0.0160° | Δs = +10.00 km</span>
+            <span id="sat-sb-hud-rw">τ_w = +0.000 N·m | h_w = +0.000 N·m·s</span>
+          </div>
+          <div class="sat-sb-hud-tr" id="sat-sb-hud-mode">Internal-Feedback PID (Zero-Free)</div>
+        </div>
+        <div class="sat-sb-legend">
+          <span class="sat-sb-leg"><span class="sat-sb-swatch" style="background:#f59e0b"></span>Actual Beam (θ)</span>
+          <span class="sat-sb-leg"><span class="sat-sb-swatch" style="background:#22d3ee"></span>Target LOS (θ<sub>ref</sub>)</span>
+          <span class="sat-sb-leg"><span class="sat-sb-swatch" style="background:#f87171"></span>Error Arc (θ<sub>e</sub>)</span>
+          <span class="sat-sb-leg"><span class="sat-sb-swatch" style="background:#a78bfa"></span>Overshoot Peak</span>
+          <span class="sat-sb-leg"><span class="sat-sb-swatch" style="background:#38bdf8"></span>Reaction Wheel (h<sub>w</sub>)</span>
+          <span class="sat-sb-leg"><span class="sat-sb-swatch" style="background:#fde047"></span>Sunlight (solar radiation torque τ<sub>d</sub>)</span>
+        </div>
+      </section>
+
+      <!-- LIVE TELEMETRY PLOTS -->
+      <div class="sat-sb-plots-col">
+        <section class="sat-sb-card">
+          <div class="sat-sb-card-head">
+            <h3 class="sat-sb-card-title">Attitude θ(t) vs. θ<sub>ref</sub>(t) &amp; Ground Error</h3>
+            <span class="sat-sb-card-meta">Amber: θ (mdeg, left) · Cyan dashed: θ<sub>ref</sub> · Red: ground error (<span id="sat-sb-err-unit">km</span>, right)</span>
+          </div>
+          <div class="sat-sb-plot-wrap">
+            <canvas id="sat-sb-plot-theta" class="sat-sb-plot"></canvas>
+          </div>
+        </section>
+
+        <section class="sat-sb-card">
+          <div class="sat-sb-card-head">
+            <h3 class="sat-sb-card-title">Wheel Torque τ<sub>w</sub>(t) &amp; Momentum h<sub>w</sub>(t)</h3>
+            <span class="sat-sb-card-meta">Cyan: τ<sub>w</sub> (N·m, left) · Violet: h<sub>w</sub> (N·m·s, right)<span id="sat-sb-lim-meta"> · Red: ±τ<sub>max</sub></span></span>
+          </div>
+          <div class="sat-sb-plot-wrap">
+            <canvas id="sat-sb-plot-rw" class="sat-sb-plot"></canvas>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- COMPACT CONTROL DECK -->
+    <section class="sat-sb-deck" aria-label="Controller and Plant Parameters">
+      <div class="sat-sb-card-head">
+        <h2 class="sat-sb-card-title">Control Law &amp; Spacecraft Parameters</h2>
+        <span class="sat-sb-card-meta">R<sub>s</sub> = 42,164 km · R<sub>E</sub> = 6378 km · J<sub>design</sub> = 5000 · J<sub>actual</sub> = <span id="sat-sb-j-actual">5000</span> kg·m² · RK4 dt = 0.01 s</span>
+      </div>
+      <div class="sat-sb-deck-grid">
+        <div class="sat-sb-deck-sub cyan">Controller &amp; spacecraft</div>
+        <div class="sat-sb-ctrl">
+          <div class="sat-sb-ctrl-top">
+            <span class="sat-sb-lbl">Controller Mode</span>
+            <span class="sat-sb-val" id="sat-sb-val-mode">Internal-FB</span>
+          </div>
+          <div class="sat-sb-mode-seg" role="group" aria-label="Controller Mode">
+            <button id="sat-sb-mode-int" type="button" class="is-active">Internal-FB PID</button>
+            <button id="sat-sb-mode-std" type="button">Standard PID</button>
+          </div>
+        </div>
+        <div class="sat-sb-ctrl">
+          <div class="sat-sb-ctrl-top">
+            <span class="sat-sb-lbl">Proportional K<sub>p</sub></span>
+            <span class="sat-sb-val"><span id="sat-sb-val-kp">14750</span> N·m/rad</span>
+          </div>
+          <input id="sat-sb-in-kp" class="sat-sb-range" type="range" min="0" max="40000" step="50" value="14750" />
+        </div>
+        <div class="sat-sb-ctrl">
+          <div class="sat-sb-ctrl-top">
+            <span class="sat-sb-lbl">Integral K<sub>i</sub></span>
+            <span class="sat-sb-val"><span id="sat-sb-val-ki">3750</span> N·m/(rad·s)</span>
+          </div>
+          <input id="sat-sb-in-ki" class="sat-sb-range" type="range" min="0" max="20000" step="50" value="3750" />
+        </div>
+        <div class="sat-sb-ctrl">
+          <div class="sat-sb-ctrl-top">
+            <span class="sat-sb-lbl">Derivative K<sub>d</sub></span>
+            <span class="sat-sb-val"><span id="sat-sb-val-kd">19500</span> N·m·s/rad</span>
+          </div>
+          <input id="sat-sb-in-kd" class="sat-sb-range" type="range" min="0" max="40000" step="50" value="19500" />
+        </div>
+        <div class="sat-sb-ctrl">
+          <div class="sat-sb-ctrl-top">
+            <span class="sat-sb-lbl">Target Sweep</span>
+            <span class="sat-sb-val"><span id="sat-sb-val-sweep">10.0</span> km (<span id="sat-sb-val-sweep-deg">0.0160</span>°)</span>
+          </div>
+          <input id="sat-sb-in-sweep" class="sat-sb-range" type="range" min="-60" max="60" step="1" value="10" />
+        </div>
+        <div class="sat-sb-ctrl">
+          <div class="sat-sb-ctrl-top">
+            <span class="sat-sb-lbl">Inertia Mismatch ΔJ</span>
+            <span class="sat-sb-val"><span id="sat-sb-val-jmis">0</span>%</span>
+          </div>
+          <input id="sat-sb-in-jmis" class="sat-sb-range" type="range" min="-30" max="30" step="5" value="0" />
+        </div>
+        <div class="sat-sb-ctrl">
+          <div class="sat-sb-ctrl-top">
+            <span class="sat-sb-lbl">Wheel Speed at Start</span>
+            <span class="sat-sb-val"><span id="sat-sb-val-w0">0</span> rpm</span>
+          </div>
+          <input id="sat-sb-in-w0" class="sat-sb-range" type="range" min="-6000" max="6000" step="50" value="0" />
+          <span class="sat-sb-note" id="sat-sb-val-w0orb"></span>
+        </div>
+        <div class="sat-sb-ctrl">
+          <div class="sat-sb-ctrl-top">
+            <span class="sat-sb-lbl">Torque Limit <span class="sat-sb-pill ext">extension</span></span>
+            <span class="sat-sb-val" id="sat-sb-val-satmode">Off</span>
+          </div>
+          <div class="sat-sb-mode-seg" role="group" aria-label="Torque saturation">
+            <button id="sat-sb-sat-off" type="button" class="is-active">Unlimited (report)</button>
+            <button id="sat-sb-sat-on" type="button">Saturate</button>
+          </div>
+          <div class="sat-sb-ctrl is-off" id="sat-sb-ctrl-taumax" style="margin-top:6px">
+            <div class="sat-sb-ctrl-top">
+              <span class="sat-sb-lbl">τ<sub>max</sub></span>
+              <span class="sat-sb-val">±<span id="sat-sb-val-taumax">1.00</span> N·m</span>
+            </div>
+            <input id="sat-sb-in-taumax" class="sat-sb-range" type="range" min="0.05" max="3.00" step="0.05" value="1.00" />
+          </div>
+        </div>
+
+        <div class="sat-sb-deck-sub">Solar radiation torque &nbsp;τ<sub>d</sub> = 1.15 r F<sub>N</sub> cos²(ω<sub>o</sub>t + ψ<sub>o</sub>)</div>
+        <div class="sat-sb-ctrl">
+          <div class="sat-sb-ctrl-top">
+            <span class="sat-sb-lbl">Disturbance</span>
+            <span class="sat-sb-val" id="sat-sb-val-srpmode">On</span>
+          </div>
+          <div class="sat-sb-mode-seg" role="group" aria-label="Solar radiation torque">
+            <button id="sat-sb-srp-on" type="button" class="is-active">Include τ<sub>d</sub></button>
+            <button id="sat-sb-srp-off" type="button">Off</button>
+          </div>
+        </div>
+        <div class="sat-sb-ctrl srp-dep">
+          <div class="sat-sb-ctrl-top">
+            <span class="sat-sb-lbl">Sunlit Area S</span>
+            <span class="sat-sb-val"><span id="sat-sb-val-area">30</span> m²</span>
+          </div>
+          <input id="sat-sb-in-area" class="sat-sb-range" type="range" min="1" max="100" step="1" value="30" />
+        </div>
+        <div class="sat-sb-ctrl srp-dep">
+          <div class="sat-sb-ctrl-top">
+            <span class="sat-sb-lbl">CM-to-CP Offset r</span>
+            <span class="sat-sb-val"><span id="sat-sb-val-rcp">0.50</span> m</span>
+          </div>
+          <input id="sat-sb-in-rcp" class="sat-sb-range" type="range" min="0" max="2" step="0.05" value="0.5" />
+        </div>
+        <div class="sat-sb-ctrl srp-dep">
+          <div class="sat-sb-ctrl-top">
+            <span class="sat-sb-lbl">Initial Orbital Angle ψ<sub>o</sub></span>
+            <span class="sat-sb-val"><span id="sat-sb-val-psi0">30</span>°</span>
+          </div>
+          <input id="sat-sb-in-psi0" class="sat-sb-range" type="range" min="0" max="180" step="1" value="30" />
+        </div>
+        <div class="sat-sb-note" id="sat-sb-srp-live" style="grid-column: 1 / -1;"></div>
+      </div>
+    </section>
+  </div>
+  </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. PHYSICAL CONSTANTS & LIVE STATE
+         ===================================================================== */
+      const CONST = {
+        RE_KM: 6378,          // Earth radius (km), report geometry figure
+        RS_KM: 42164,         // GEO orbital radius (km)
+        J_NOM: 5000,          // Design inertia (kg*m^2)
+        W0: 7.29e-5,          // Orbital angular velocity (rad/s)
+        P_SRP: 4.57e-6,       // K_SRP / r_sp^2 at 1 AU (N/m^2)
+        SRP_COEF: 1.15,       // 1 + beta*gamma with beta = 1, gamma = 0.15
+        J_W: 0.03,            // reaction wheel inertia (kg*m^2), chosen: 18.8 N*m*s at 6000 rpm (small/medium-satellite wheel)
+        W_MAX_RPM: 6000,      // wheel speed limit (momentum capacity = J_w * w_max = 18.8 N*m*s)
+        DT: 0.01,             // Fixed RK4 step (s)
+        HISTORY_SEC: 30.0,    // Telemetry window (s)
+        T_END: 30.0           // Length of one run (s)
+      };
+
+      const params = {
+        mode: 'internal',     // 'internal' | 'standard'
+        kp: 14750,            // N*m/rad      = 2.95 J
+        ki: 3750,             // N*m/(rad*s)  = 0.75 J
+        kd: 19500,            // N*m*s/rad    = 3.9 J
+        sweepKm: 10,          // km
+        jMismatchPct: 0,      // %
+        satOn: false,         // torque saturation (extension, off as in report)
+        tauMax: 1.0,          // N*m
+        srpOn: true,
+        area: 30,             // m^2 (not specified in report)
+        rcp: 0.5,             // m   (not specified in report)
+        psi0: 30,             // deg (not specified in report)
+        w0rpm: 0              // wheel speed at the start of the run (momentum stored since the last dump)
+      };
+
+      const sim = {
+        playing: true,
+        t: 0,
+        theta: 0, thetaDot: 0, z: 0, hw: 0,
+        tauW: 0, isSat: false, wheelSat: false,
+        wheelAngle: 0,
+        peakTheta: 0, peakTorque: 0,
+        lastUnsettledT: 0, settled: false, diverged: false,
+        history: [],
+        camYaw: -0.14, camPitch: 0.3
+      };
+
+      const rad2deg = (r) => r * (180 / Math.PI);
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+      /* ---- geometry from the report: target ground position <-> attitude ---- */
+      function thetaRefOf(sKm) {
+        const b = sKm / CONST.RE_KM;
+        return Math.atan2(CONST.RE_KM * Math.sin(b), CONST.RS_KM - CONST.RE_KM * Math.cos(b));
+      }
+      function groundOf(theta) {   // where the boresight actually hits the Earth (km of arc)
+        const c = Math.cos(theta), R = CONST.RS_KM, r = CONST.RE_KM;
+        const disc = R * R * c * c - (R * R - r * r);
+        if (disc < 0) return NaN;
+        const t = R * c - Math.sqrt(disc);
+        return r * Math.atan2(t * Math.sin(theta), R - t * c);
+      }
+      function srpTorque(t) {        // tau_d = 1.15 r F_N cos^2(w0 t + psi0)
+        if (!params.srpOn) return 0;
+        const FN = CONST.P_SRP * params.area;
+        const c = Math.cos(CONST.W0 * t + params.psi0 * Math.PI / 180);
+        return CONST.SRP_COEF * params.rcp * FN * c * c;
+      }
+      function fmtLen(km) {
+        if (!isFinite(km)) return 'off Earth';
+        const a = Math.abs(km);
+        if (a >= 1) return `${km.toFixed(2)} km`;
+        if (a >= 1e-3) return `${(km * 1e3).toFixed(1)} m`;
+        if (a >= 1e-6) return `${(km * 1e6).toFixed(1)} mm`;
+        return '0 mm';
+      }
+      function fmtSig(v, unit) {
+        const a = Math.abs(v);
+        if (a === 0) return `0 ${unit}`;
+        if (a >= 0.01) return `${v.toFixed(3)} ${unit}`;
+        return `${v.toExponential(2)} ${unit}`;
+      }
+
+      /* =====================================================================
+         2. DOM REFERENCES
+         ===================================================================== */
+      const $ = (id) => document.getElementById(id);
+      const el = {
+        btnPlay: $('sat-sb-btn-play'), btnReset: $('sat-sb-btn-reset'),
+        preNom: $('sat-sb-pre-nom'), preStd: $('sat-sb-pre-std'), preUnder: $('sat-sb-pre-under'),
+        preSat: $('sat-sb-pre-sat'), preInertia: $('sat-sb-pre-inertia'),
+        modeInt: $('sat-sb-mode-int'), modeStd: $('sat-sb-mode-std'),
+        satOff: $('sat-sb-sat-off'), satOnBtn: $('sat-sb-sat-on'),
+        srpOnBtn: $('sat-sb-srp-on'), srpOffBtn: $('sat-sb-srp-off'),
+        inKp: $('sat-sb-in-kp'), inKi: $('sat-sb-in-ki'), inKd: $('sat-sb-in-kd'),
+        inSweep: $('sat-sb-in-sweep'), inTaumax: $('sat-sb-in-taumax'), inJmis: $('sat-sb-in-jmis'),
+        inW0: $('sat-sb-in-w0'), valW0: $('sat-sb-val-w0'), valW0orb: $('sat-sb-val-w0orb'), preWheel: $('sat-sb-pre-wheel'),
+        inArea: $('sat-sb-in-area'), inRcp: $('sat-sb-in-rcp'), inPsi0: $('sat-sb-in-psi0'),
+        valMode: $('sat-sb-val-mode'), valKp: $('sat-sb-val-kp'), valKi: $('sat-sb-val-ki'), valKd: $('sat-sb-val-kd'),
+        valSweep: $('sat-sb-val-sweep'), valSweepDeg: $('sat-sb-val-sweep-deg'),
+        valTaumax: $('sat-sb-val-taumax'), valJmis: $('sat-sb-val-jmis'), jActual: $('sat-sb-j-actual'),
+        valSatMode: $('sat-sb-val-satmode'), ctrlTaumax: $('sat-sb-ctrl-taumax'),
+        valSrpMode: $('sat-sb-val-srpmode'), valArea: $('sat-sb-val-area'), valRcp: $('sat-sb-val-rcp'), valPsi0: $('sat-sb-val-psi0'),
+        srpLive: $('sat-sb-srp-live'), poles: $('sat-sb-poles'), errUnit: $('sat-sb-err-unit'), limMeta: $('sat-sb-lim-meta'),
+        kpiOs: $('sat-sb-kpi-os'), kpiTs: $('sat-sb-kpi-ts'), kpiErr: $('sat-sb-kpi-err'), kpiErrDeg: $('sat-sb-kpi-err-deg'),
+        kpiTau: $('sat-sb-kpi-tau'), kpiTauLim: $('sat-sb-kpi-tau-lim'), kpiHw: $('sat-sb-kpi-hw'), kpiHwRpm: $('sat-sb-kpi-hw-rpm'),
+        kpiSat: $('sat-sb-kpi-sat'), kpiTime: $('sat-sb-kpi-time'),
+        hudAng: $('sat-sb-hud-ang'), hudErr: $('sat-sb-hud-err'), hudRw: $('sat-sb-hud-rw'), hudMode: $('sat-sb-hud-mode'),
+        c3d: $('sat-sb-canvas-3d'), cTheta: $('sat-sb-plot-theta'), cRw: $('sat-sb-plot-rw')
+      };
+
+      /* =====================================================================
+         3. FIXED-STEP RK4 SOLVER (dt = 0.01 s)
+         ===================================================================== */
+      function getThetaRef() { return thetaRefOf(params.sweepKm); }
+      const H_MAX = CONST.J_W * CONST.W_MAX_RPM * 2 * Math.PI / 60;   // N*m*s
+      const rpmToH = (rpm) => CONST.J_W * rpm * 2 * Math.PI / 60;
+
+      function computeControl(theta, thetaDot, z, hw) {
+        const e = getThetaRef() - theta;
+        let tauCmd;
+        if (params.mode === 'internal') {
+          // Internal-feedback PID: I on the tracking error, P and D on the measured output
+          tauCmd = params.ki * z - params.kp * theta - params.kd * thetaDot;
+        } else {
+          // Standard PID: P and I on the error, D on the measured rate
+          tauCmd = params.kp * e + params.ki * z - params.kd * thetaDot;
+        }
+        let tauApplied = tauCmd, isSat = false, wheelSat = false;
+        if (params.satOn && Math.abs(tauCmd) > params.tauMax) {
+          tauApplied = Math.sign(tauCmd) * params.tauMax;
+          isSat = true;
+        }
+        // Momentum saturation: a wheel at its speed limit cannot spin up further, so it cannot
+        // deliver bus torque in that direction (h_w' = -tau_c). It can still torque the other way.
+        if ((hw >= H_MAX && tauApplied < 0) || (hw <= -H_MAX && tauApplied > 0)) {
+          tauApplied = 0; isSat = true; wheelSat = true;
+        }
+        // Conditional-integration anti-windup (only matters when saturating)
+        const zDot = (isSat && Math.sign(e) === Math.sign(tauCmd)) ? 0.0 : e;
+        return { tauApplied, isSat, wheelSat, zDot };
+      }
+
+      let loopHealth = 'ok';
+      function jActual() { return CONST.J_NOM * (1 + params.jMismatchPct / 100); }
+
+      function stepRK4() {
+        const dt = CONST.DT, J = jActual(), t0 = sim.t;
+        function deriv(st, t) {
+          const c = computeControl(st[0], st[1], st[2], st[3]);
+          // J theta'' = tau_c + tau_d, with tau_c = -J_w w_w'  (wheel reaction)
+          const thetaDdot = (c.tauApplied + srpTorque(t)) / J;
+          const hwDot = -c.tauApplied;   // the wheel takes the opposite torque
+          return [st[1], thetaDdot, c.zDot, hwDot];
+        }
+        const y = [sim.theta, sim.thetaDot, sim.z, sim.hw];
+        const add = (a, k, f) => a.map((v, i) => v + f * k[i]);
+        const k1 = deriv(y, t0);
+        const k2 = deriv(add(y, k1, 0.5 * dt), t0 + 0.5 * dt);
+        const k3 = deriv(add(y, k2, 0.5 * dt), t0 + 0.5 * dt);
+        const k4 = deriv(add(y, k3, dt), t0 + dt);
+        const n = y.map((v, i) => v + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+        [sim.theta, sim.thetaDot, sim.z, sim.hw] = n;
+        sim.hw = clamp(sim.hw, -H_MAX, H_MAX);   // the wheel physically cannot exceed its speed limit
+        sim.t = Math.round((t0 + dt) * 1e6) / 1e6;
+        // the boresight leaves the Earth disk beyond asin(Re/Rs) = 8.7 deg; treat as diverged
+        if (!isFinite(sim.theta) || Math.abs(sim.theta) > 0.15) { sim.diverged = true; sim.playing = false; el.btnPlay.textContent = 'Replay'; }
+
+        const ctrl = computeControl(sim.theta, sim.thetaDot, sim.z, sim.hw);
+        sim.tauW = ctrl.tauApplied;
+        sim.isSat = ctrl.isSat;
+        sim.wheelSat = ctrl.wheelSat;
+        // Drawn spin: true speed up to 60 rpm; above that a screen cannot show the motion (it aliases),
+        // so the drawn rate grows slowly and caps at 100 rpm. Blur and the rpm readout carry the true speed.
+        {
+          const r = sim.hw / CONST.J_W * 60 / (2 * Math.PI), a = Math.abs(r);
+          const disp = a <= 60 ? a : Math.min(100, 60 + 20 * Math.log10(a / 60));   // < half a rim segment per frame at 60 fps
+          sim.wheelAngle += Math.sign(r) * disp * 2 * Math.PI / 60 * dt;
+        }
+
+        const ref = getThetaRef();
+        if (Math.abs(sim.tauW) > sim.peakTorque) sim.peakTorque = Math.abs(sim.tauW);
+        if (ref > 0 && sim.theta > sim.peakTheta) sim.peakTheta = sim.theta;
+        else if (ref < 0 && sim.theta < sim.peakTheta) sim.peakTheta = sim.theta;
+
+        const band = Math.max(0.02 * Math.abs(ref), 1e-9);
+        if (Math.abs(sim.theta - ref) > band) { sim.lastUnsettledT = sim.t; sim.settled = false; }
+        else if (sim.t - sim.lastUnsettledT > 0.35) sim.settled = true;
+
+        if (sim.history.length === 0 || sim.t - sim.history[sim.history.length - 1].t >= 0.0399) {
+          sim.history.push({
+            t: sim.t, theta: sim.theta, ref: ref,
+            errKm: params.sweepKm - groundOf(sim.theta),
+            tauW: sim.tauW, hw: sim.hw
+          });
+          const maxPts = Math.ceil(CONST.HISTORY_SEC / 0.04) + 5;
+          if (sim.history.length > maxPts) sim.history.shift();
+        }
+      }
+
+      function resetSim() {
+        Object.assign(sim, { t: 0, theta: 0, thetaDot: 0, hw: rpmToH(params.w0rpm), tauW: 0, isSat: false, wheelSat: false, wheelAngle: 0,
+          peakTheta: 0, peakTorque: 0, lastUnsettledT: 0, settled: false, diverged: false });
+        // Satellite was already holding its previous target, so the integrator already cancels tau_d
+        sim.z = params.ki > 0 ? -srpTorque(0) / params.ki : 0;
+        sim.tauW = computeControl(0, 0, sim.z, sim.hw).tauApplied;
+        sim.history = [{ t: 0, theta: 0, ref: getThetaRef(), errKm: params.sweepKm, tauW: sim.tauW, hw: sim.hw }];
+        updateMetricsUI();
+        renderScene();
+        renderPlots();
+      }
+
+      /* closed-loop poles: roots of J s^3 + Kd s^2 + Kp s + Ki */
+      function cubicRoots(a3, a2, a1, a0) {
+        const b = [a2 / a3, a1 / a3, a0 / a3];
+        const sc = Math.max(1, Math.abs(b[0]), Math.sqrt(Math.abs(b[1])), Math.cbrt(Math.abs(b[2])));
+        let r = [[0.4 * sc, 0.9 * sc], [-0.65 * sc, 0.72 * sc], [-0.9 * sc, -0.4 * sc]];
+        const mul = (x, y) => [x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0]];
+        const div = (x, y) => { const d = y[0] * y[0] + y[1] * y[1] || 1e-300; return [(x[0] * y[0] + x[1] * y[1]) / d, (x[1] * y[0] - x[0] * y[1]) / d]; };
+        const ev = (z) => { let p = [1, 0]; p = mul(p, z); p[0] += b[0]; p = mul(p, z); p[0] += b[1]; p = mul(p, z); p[0] += b[2]; return p; };
+        for (let it = 0; it < 500; it++) {
+          let d = 0;
+          for (let i = 0; i < 3; i++) {
+            let den = [1, 0];
+            for (let j = 0; j < 3; j++) if (j !== i) den = mul(den, [r[i][0] - r[j][0], r[i][1] - r[j][1]]);
+            const st = div(ev(r[i]), den);
+            r[i] = [r[i][0] - st[0], r[i][1] - st[1]];
+            d = Math.max(d, Math.hypot(st[0], st[1]));
+          }
+          if (d < 1e-13 * sc) break;
+        }
+        return r.map(z => [z[0], Math.abs(z[1]) < 1e-9 * sc ? 0 : z[1]]);
+      }
+
+      /* =====================================================================
+         4. LIVE METRICS & LABELS
+         ===================================================================== */
+      function updateMetricsUI() {
+        const ref = getThetaRef();
+        let osPct = 0;
+        if (ref > 1e-12) osPct = Math.max(0, ((sim.peakTheta - ref) / ref) * 100);
+        else if (ref < -1e-12) osPct = Math.max(0, ((ref - sim.peakTheta) / Math.abs(ref)) * 100);
+
+        const errRad = ref - sim.theta;
+        const errKm = params.sweepKm - groundOf(sim.theta);
+
+        const noStep = Math.abs(ref) < 1e-12;
+        const bad = sim.diverged || loopHealth === 'unstable';
+        el.kpiOs.textContent = bad ? 'unstable' : noStep ? '—' : `${osPct.toFixed(2)}%`;
+        el.kpiTs.textContent = bad ? 'unstable' : noStep ? '—' : sim.settled ? `${sim.lastUnsettledT.toFixed(2)} s`
+          : (sim.t >= CONST.T_END ? `> ${CONST.T_END.toFixed(0)} s` : (sim.t > 0.2 ? `> ${sim.t.toFixed(1)} s` : '—'));
+        el.kpiErr.textContent = fmtLen(errKm);
+        el.kpiErrDeg.textContent = `θ_e = ${rad2deg(errRad).toFixed(5)}°`;
+        el.kpiTau.textContent = `${sim.peakTorque.toFixed(3)} N·m`;
+        el.kpiTauLim.textContent = params.satOn ? `Limit: ±${params.tauMax.toFixed(2)} N·m` : 'No limit (report)';
+        el.kpiHw.textContent = Math.abs(sim.hw) < 1 ? `${(sim.hw * 1e3).toFixed(2)} mN·m·s` : `${sim.hw.toFixed(3)} N·m·s`;
+        const rpm = sim.hw / CONST.J_W * 60 / (2 * Math.PI);
+        el.kpiHwRpm.textContent = `ω_w = ${rpm.toFixed(1)} rpm (J_w = ${CONST.J_W} kg·m²)`;
+        el.kpiTime.textContent = sim.diverged ? `diverged at t = ${sim.t.toFixed(2)} s` : `t = ${sim.t.toFixed(2)} s`;
+
+        const satRatio = params.satOn ? Math.abs(sim.tauW) / params.tauMax : 0;
+        if (loopHealth === 'unstable' || sim.diverged) {
+          el.kpiSat.className = 'sat-sb-badge sat-sb-badge-sat'; el.kpiSat.textContent = 'UNSTABLE';
+        } else if (sim.wheelSat || Math.abs(sim.hw) >= H_MAX * 0.999) {
+          el.kpiSat.className = 'sat-sb-badge sat-sb-badge-sat'; el.kpiSat.textContent = 'WHEEL AT MAX RPM';
+        } else if (loopHealth === 'noI') {
+          el.kpiSat.className = 'sat-sb-badge sat-sb-badge-warn'; el.kpiSat.textContent = 'NO TRACKING';
+        } else if (params.satOn && (sim.isSat || satRatio >= 0.995)) {
+          el.kpiSat.className = 'sat-sb-badge sat-sb-badge-sat'; el.kpiSat.textContent = 'SATURATED';
+        } else if (params.satOn && satRatio >= 0.7) {
+          el.kpiSat.className = 'sat-sb-badge sat-sb-badge-warn'; el.kpiSat.textContent = 'HIGH LOAD';
+        } else {
+          el.kpiSat.className = 'sat-sb-badge sat-sb-badge-ok'; el.kpiSat.textContent = 'LINEAR';
+        }
+
+        const sgn = (v) => (v >= 0 ? '+' : '');
+        el.hudAng.textContent = `θ = ${sgn(sim.theta)}${rad2deg(sim.theta).toFixed(5)}° | θ_ref = ${sgn(ref)}${rad2deg(ref).toFixed(5)}°`;
+        el.hudErr.textContent = `θ_e = ${sgn(errRad)}${rad2deg(errRad).toFixed(5)}° | Δs = ${sgn(errKm)}${fmtLen(errKm)}`;
+        el.hudRw.textContent = `τ_w = ${sgn(sim.tauW)}${sim.tauW.toFixed(3)} N·m | ω_w = ${sgn(rpm)}${rpm.toFixed(1)} rpm`;
+        el.hudMode.textContent = params.mode === 'internal'
+          ? 'Internal-Feedback PID (Zero-Free)'
+          : 'Standard PID (Zero at −Ki/Kp)';
+      }
+
+      function syncParamLabels() {
+        el.valMode.textContent = params.mode === 'internal' ? 'Internal-FB' : 'Standard';
+        el.valKp.textContent = params.kp;
+        el.valKi.textContent = params.ki;
+        el.valKd.textContent = params.kd;
+        el.valSweep.textContent = params.sweepKm.toFixed(1);
+        el.valSweepDeg.textContent = rad2deg(getThetaRef()).toFixed(4);
+        el.valTaumax.textContent = params.tauMax.toFixed(2);
+        el.valJmis.textContent = `${params.jMismatchPct >= 0 ? '+' : ''}${params.jMismatchPct}`;
+        el.jActual.textContent = Math.round(jActual());
+        el.valSatMode.textContent = params.satOn ? 'On' : 'Off';
+        el.ctrlTaumax.classList.toggle('is-off', !params.satOn);
+        el.limMeta.style.display = params.satOn ? '' : 'none';
+        el.valSrpMode.textContent = params.srpOn ? 'On' : 'Off';
+        el.valArea.textContent = params.area;
+        el.valRcp.textContent = params.rcp.toFixed(2);
+        el.valPsi0.textContent = params.psi0;
+        el.valW0.textContent = params.w0rpm;
+        {
+          const perOrbit = params.srpOn ? CONST.SRP_COEF * params.rcp * CONST.P_SRP * params.area * Math.PI / CONST.W0 : 0;
+          const h0 = rpmToH(params.w0rpm);
+          el.valW0orb.textContent = `${h0.toFixed(1)} of ${H_MAX.toFixed(1)} N·m·s` +
+            (perOrbit > 0 && params.w0rpm > 0 ? ` · ≈ ${(h0 / perOrbit).toFixed(1)} orbits of solar torque since the last dump` : '');
+        }
+        document.querySelectorAll('.srp-dep').forEach(n => n.classList.toggle('is-off', !params.srpOn));
+        el.modeInt.classList.toggle('is-active', params.mode === 'internal');
+        el.modeStd.classList.toggle('is-active', params.mode === 'standard');
+        el.satOff.classList.toggle('is-active', !params.satOn);
+        el.satOnBtn.classList.toggle('is-active', params.satOn);
+        el.srpOnBtn.classList.toggle('is-active', params.srpOn);
+        el.srpOffBtn.classList.toggle('is-active', !params.srpOn);
+
+        if (params.srpOn) {
+          const FN = CONST.P_SRP * params.area, tau0 = srpTorque(0);
+          const perOrbit = CONST.SRP_COEF * params.rcp * FN * Math.PI / CONST.W0;
+          el.srpLive.innerHTML = `F<sub>N</sub> = 4.57×10⁻⁶ × ${params.area} = ${FN.toExponential(3)} N &nbsp;·&nbsp; ` +
+            `<b>τ<sub>d</sub>(0) = 1.15 × ${params.rcp.toFixed(2)} × F<sub>N</sub> × cos²(${params.psi0}°) = ${(tau0 * 1e6).toFixed(2)} µN·m</b> &nbsp;·&nbsp; ` +
+            `ψ only changes by ${(rad2deg(CONST.W0 * CONST.T_END)).toFixed(3)}° in a 30 s run, so τ<sub>d</sub> is nearly constant here. ` +
+            (params.rcp === 0 ? 'With r = 0 the center of pressure sits on the center of mass, so sunlight pushes the satellite but creates no torque.'
+              : `Over one full orbit the wheel absorbs about ${perOrbit.toFixed(2)} N·m·s (+${(perOrbit / CONST.J_W * 60 / (2 * Math.PI)).toFixed(0)} rpm), since cos² never goes negative. ` +
+                `At ${CONST.W_MAX_RPM} rpm (${(CONST.J_W * CONST.W_MAX_RPM * 2 * Math.PI / 60).toFixed(1)} N·m·s) it would saturate after about ${Math.floor(CONST.J_W * CONST.W_MAX_RPM * 2 * Math.PI / 60 / perOrbit)} orbits, so the momentum has to be dumped periodically. ` +
+                `<br><b>Why it builds up:</b> in this model the panels are fixed to the body, only their front face is lit, and cos²ψ is applied over the whole orbit, so sunlight always pushes the same way and never cancels. On a real GEO satellite the arrays rotate to track the sun, so this torque mostly cycles over an orbit and the wheel fills far more slowly.`);
+        } else {
+          el.srpLive.textContent = 'Solar radiation torque is switched off.';
+        }
+
+        const roots = cubicRoots(jActual(), params.kd, params.kp, params.ki);
+        const stable = roots.every(r => r[0] < -1e-9);
+        loopHealth = params.ki === 0 ? 'noI' : (stable ? 'ok' : 'unstable');
+        const txt = roots.filter(r => r[1] >= 0).sort((a, b) => b[0] - a[0])
+          .map(r => r[1] === 0 ? r[0].toFixed(3) : `${r[0].toFixed(3)} ± ${Math.abs(r[1]).toFixed(3)}j`);
+        el.poles.innerHTML = `Current closed-loop poles (actual J = ${Math.round(jActual())}): <b>${txt.join(', ')}</b> rad/s, ${stable ? 'stable' : 'not stable'}.` +
+          (loopHealth === 'noI' ? (params.mode === 'internal'
+            ? ' With K<sub>i</sub> = 0 there is a pole at s = 0, and because θ<sub>ref</sub> only enters the internal-feedback loop through the integral, the satellite never turns toward the target.'
+            : ' With K<sub>i</sub> = 0 there is a pole at s = 0 and no integral action, so τ<sub>d</sub> leaves a steady-state error.')
+          : (!stable ? ' A pole is in the right half-plane. For this cubic, stability needs all gains positive and K<sub>d</sub>K<sub>p</sub> &gt; J K<sub>i</sub>.' : ''));
+      }
+
+      /* =====================================================================
+         5. HI-DPI CANVAS HELPER
+         ===================================================================== */
+      function fitCanvas(canvas) {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(160, Math.round(rect.width));
+        const h = Math.max(120, Math.round(rect.height));
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      /* =====================================================================
+         6. 3D EQUATORIAL SCENE
+            - Convex Earth limb curving DOWNWARD at left & right edges
+            - Exact ray-circle intersection for actual beam & target LOS
+            - Unified Z-axis rotation sign convention for body, dish, & beam
+            - Semi-transparent cutaway bus with 6-spoke rotating reaction wheel
+         ===================================================================== */
+      function rotZ(p, ang) {
+        const c = Math.cos(ang), s = Math.sin(ang);
+        return [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]];
+      }
+
+      function worldToCam(p) {
+        const cy = Math.cos(sim.camYaw), sy = Math.sin(sim.camYaw);
+        const cp = Math.cos(sim.camPitch), sp = Math.sin(sim.camPitch);
+        const x1 = p[0] * cy + p[2] * sy;
+        const z1 = -p[0] * sy + p[2] * cy;
+        const y2 = p[1] * cp - z1 * sp;
+        const z2 = p[1] * sp + z1 * cp;
+        return [x1, y2, z2];
+      }
+
+      function project3D(camP, ox, oy, focal) {
+        const d = 7.2;
+        const k = focal * (d / (d - camP[2]));
+        return { x: ox + camP[0] * k, y: oy - camP[1] * k, z: camP[2] };
+      }
+
+      // Exact ray-circle intersection: ray origin (ox, oy), unit dir (dx, dy)
+      // Circle center (ecx, ecy), radius R. Returns nearest positive hit {x, y, t}.
+      function intersectRayCircle(ox, oy, dx, dy, ecx, ecy, R) {
+        const fx = ox - ecx;
+        const fy = oy - ecy;
+        const b = 2 * (fx * dx + fy * dy);
+        const c = fx * fx + fy * fy - R * R;
+        const disc = b * b - 4 * c;
+        if (disc < 0) return { x: ox + dx * 220, y: oy + dy * 220, t: 220 };
+        const t = (-b - Math.sqrt(disc)) * 0.5;
+        return { x: ox + dx * t, y: oy + dy * t, t };
+      }
+
+      // ---- procedural land (illustrative, not a real map), cached until the view changes ----
+      function landHash(i, j) { const x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); }
+      function landNoise(x, y) {
+        const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+        const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+        const a = landHash(xi, yi), b = landHash(xi + 1, yi), c = landHash(xi, yi + 1), d = landHash(xi + 1, yi + 1);
+        return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+      }
+      function landHeight(latDeg, lonDeg) {
+        let f = 0, amp = 1, fr = 0.16, tot = 0;
+        for (let o = 0; o < 5; o++) { f += amp * landNoise(lonDeg * fr + 11.3, latDeg * fr - 4.7); tot += amp; amp *= 0.5; fr *= 2.1; }
+        // guarantee land under the target strip around the sub-satellite point (lon 90 deg here),
+        // wide enough to cover where the magnified beam lands in the drawing for the full +/-60 km sweep
+        const bump = 0.4 * Math.exp(-Math.pow((lonDeg - 90) / 3.5, 2) - Math.pow(latDeg / 2.5, 2));
+        return f / tot + bump;
+      }
+      let landCache = null;
+      function landLayer(w, h, key, draw) {
+        if (!landCache || landCache.key !== key) {
+          const cv = landCache ? landCache.cv : document.createElement('canvas');
+          const dpr = window.devicePixelRatio || 1;
+          cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+          const c2 = cv.getContext('2d'); c2.setTransform(dpr, 0, 0, dpr, 0, 0); c2.clearRect(0, 0, w, h);
+          draw(c2);
+          landCache = { key, cv };
+        }
+        return landCache.cv;
+      }
+
+      /* 3D Earth, orthographic projection with the same camera as the rest of the scene.
+         World frame (px, relative to the satellite): x right, y up (toward the satellite from Earth's
+         center), z toward the viewer = Earth's spin axis. The orbit, the equator and all of the
+         physics live in the z = 0 plane. A GEO satellite co-rotates with Earth, so the globe is fixed. */
+      function drawGlobe(ctx, w, h, satX, satY, ecx, ecy, R) {
+        const cy = Math.cos(sim.camYaw), sy = Math.sin(sim.camYaw);
+        const cp = Math.cos(sim.camPitch), sp = Math.sin(sim.camPitch);
+        const proj = (x, y, z) => { const x1 = x * cy + z * sy, z1 = -x * sy + z * cy; return [satX + x1, satY - (y * cp - z1 * sp)]; };
+        const V = [-sy * cp, sp, cy * cp];                    // direction toward the viewer
+        const C = [ecx - satX, -(ecy - satY), 0];             // Earth's center
+        const Dc = Math.hypot(C[0], C[1]);                    // orbit radius in the drawing
+        const Cs = proj(C[0], C[1], C[2]);
+
+        // sunlight direction (same as the rays): in the orbital plane, at incidence psi
+        const psiDeg = rad2deg(CONST.W0 * sim.t) + params.psi0;
+        const a = ((((psiDeg + 90) % 180) + 180) % 180 - 90) * Math.PI / 180;
+        const L = [Math.sin(a), Math.cos(a), 0];
+        let Hh = [L[0] + V[0], L[1] + V[1], L[2] + V[2]];
+        const hn = Math.hypot(Hh[0], Hh[1], Hh[2]); Hh = Hh.map(v => v / hn);
+        const Hs = proj(C[0] + R * Hh[0], C[1] + R * Hh[1], C[2] + R * Hh[2]);
+
+        ctx.save();
+        // atmosphere
+        const atm = ctx.createRadialGradient(Cs[0], Cs[1], R * 0.995, Cs[0], Cs[1], R + 36);
+        atm.addColorStop(0, 'rgba(56, 189, 248, 0.5)');
+        atm.addColorStop(0.3, 'rgba(56, 189, 248, 0.16)');
+        atm.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = atm; ctx.beginPath(); ctx.arc(Cs[0], Cs[1], R + 36, 0, Math.PI * 2); ctx.fill();
+
+        // lit sphere
+        const g = ctx.createRadialGradient(Hs[0], Hs[1], 0, Hs[0], Hs[1], R * 1.25);
+        g.addColorStop(0, '#3b82c4');
+        g.addColorStop(0.12, '#25609f');
+        g.addColorStop(0.4, '#143a6b');
+        g.addColorStop(0.75, '#0a1f3d');
+        g.addColorStop(1, '#040a17');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(Cs[0], Cs[1], R, 0, Math.PI * 2); ctx.fill();
+
+        ctx.save();
+        ctx.beginPath(); ctx.arc(Cs[0], Cs[1], R, 0, Math.PI * 2); ctx.clip();
+        // limb darkening
+        const limb = ctx.createRadialGradient(Cs[0], Cs[1], R * 0.9, Cs[0], Cs[1], R);
+        limb.addColorStop(0, 'rgba(2, 6, 23, 0)');
+        limb.addColorStop(1, 'rgba(2, 6, 23, 0.45)');
+        ctx.fillStyle = limb; ctx.fillRect(Cs[0] - R - 2, Cs[1] - R - 2, 2 * R + 4, 2 * R + 4);
+
+        // land cells around the sub-satellite point (lon = 90 deg in this frame)
+        const landCv = landLayer(w, h, [w, h, sim.camYaw.toFixed(4), sim.camPitch.toFixed(4), R.toFixed(1)].join('|'), (c2) => {
+          const stepLat = 0.2, stepLon = 0.09, D2 = Math.PI / 180;
+          for (let lat = -14; lat < 14; lat += stepLat) {
+            for (let lon = 82; lon < 98; lon += stepLon) {
+              const hgt = landHeight(lat, lon);
+              if (hgt < 0.56) continue;
+              const cl = Math.cos((lat + stepLat / 2) * D2), nx = cl * Math.cos((lon + stepLon / 2) * D2), ny = cl * Math.sin((lon + stepLon / 2) * D2), nz = Math.sin((lat + stepLat / 2) * D2);
+              if (nx * V[0] + ny * V[1] + nz * V[2] <= 0) continue;
+              const q = [[lat, lon], [lat, lon + stepLon], [lat + stepLat, lon + stepLon], [lat + stepLat, lon]].map(([la, lo]) => {
+                const c = Math.cos(la * D2); return proj(C[0] + R * c * Math.cos(lo * D2), C[1] + R * c * Math.sin(lo * D2), C[2] + R * Math.sin(la * D2));
+              });
+              const t = Math.min(1, (hgt - 0.56) / 0.2);
+              const col = hgt < 0.575 ? 'rgb(176, 160, 112)'                                  // coast / beach
+                : `rgb(${Math.round(52 + 70 * t)}, ${Math.round(110 + 20 * t)}, ${Math.round(58 + 20 * t)})`;  // green to dry
+              c2.fillStyle = col; c2.strokeStyle = col; c2.lineWidth = 0.8;
+              c2.beginPath(); c2.moveTo(q[0][0], q[0][1]); for (let i = 1; i < 4; i++) c2.lineTo(q[i][0], q[i][1]); c2.closePath(); c2.fill(); c2.stroke();
+            }
+          }
+        });
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'blur(0.7px)'; ctx.drawImage(landCv, 0, 0); ctx.filter = 'none'; ctx.restore();
+        // sunlight shading on top of land and ocean
+        const shade = ctx.createRadialGradient(Hs[0], Hs[1], 0, Hs[0], Hs[1], R * 1.25);
+        shade.addColorStop(0, 'rgba(255, 255, 255, 0.10)');
+        shade.addColorStop(0.3, 'rgba(2, 6, 23, 0.05)');
+        shade.addColorStop(1, 'rgba(2, 6, 23, 0.55)');
+        ctx.fillStyle = shade; ctx.fillRect(Cs[0] - R - 2, Cs[1] - R - 2, 2 * R + 4, 2 * R + 4);
+
+        const P = (lat, lon) => {
+          const cl = Math.cos(lat), n = [cl * Math.cos(lon), cl * Math.sin(lon), Math.sin(lat)];
+          return [C[0] + R * n[0], C[1] + R * n[1], C[2] + R * n[2], n[0] * V[0] + n[1] * V[1] + n[2] * V[2]];
+        };
+        const line = (pts) => {
+          ctx.beginPath(); let on = false;
+          for (const p of pts) {
+            if (p[3] > 0) { const s = proj(p[0], p[1], p[2]); if (!on) { ctx.moveTo(s[0], s[1]); on = true; } else ctx.lineTo(s[0], s[1]); }
+            else on = false;
+          }
+          ctx.stroke();
+        };
+        const D = Math.PI / 180;
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(147, 197, 253, 0.13)';
+        for (let lat = -80; lat <= 80; lat += 2) {          // parallels
+          if (lat === 0) continue;
+          const pts = []; for (let lon = 60; lon <= 120; lon += 0.5) pts.push(P(lat * D, lon * D)); line(pts);
+        }
+        for (let lon = 60; lon <= 120; lon += 2) {          // meridians
+          const pts = []; for (let lat = -40; lat <= 40; lat += 0.5) pts.push(P(lat * D, lon * D)); line(pts);
+        }
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)'; ctx.lineWidth = 1.3;   // equator
+        { const pts = []; for (let lon = 60; lon <= 120; lon += 0.25) pts.push(P(0, lon * D)); line(pts); }
+        ctx.restore();
+
+        // bright limb line
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(Cs[0], Cs[1], R, 0, Math.PI * 2); ctx.stroke();
+
+        // equatorial (orbital) plane between the equator and the GEO orbit; clearer as the view tilts
+        const planeA = Math.min(1, sim.camPitch / 0.35);
+        if (planeA > 0.02) {
+          ctx.fillStyle = `rgba(56, 189, 248, ${0.07 * planeA})`;
+          ctx.beginPath();
+          for (let lon = 30; lon <= 150; lon += 1) { const s = proj(C[0] + Dc * Math.cos(lon * D), C[1] + Dc * Math.sin(lon * D), 0); lon === 30 ? ctx.moveTo(s[0], s[1]) : ctx.lineTo(s[0], s[1]); }
+          for (let lon = 150; lon >= 30; lon -= 1) { const s = proj(C[0] + R * Math.cos(lon * D), C[1] + R * Math.sin(lon * D), 0); ctx.lineTo(s[0], s[1]); }
+          ctx.closePath(); ctx.fill();
+        }
+        // GEO orbit
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)'; ctx.setLineDash([5, 6]); ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        for (let lon = 30; lon <= 150; lon += 0.5) { const s = proj(C[0] + Dc * Math.cos(lon * D), C[1] + Dc * Math.sin(lon * D), 0); lon === 30 ? ctx.moveTo(s[0], s[1]) : ctx.lineTo(s[0], s[1]); }
+        ctx.stroke(); ctx.setLineDash([]);
+        // labels
+        ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'left';
+        const lo = proj(C[0] + Dc * Math.cos(70 * D), C[1] + Dc * Math.sin(70 * D), 0);
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
+        ctx.fillText('GEO orbit', lo[0] + 6, lo[1] - 6);
+        if (planeA > 0.3) {
+          const le = proj(C[0] + (R + 0.45 * (Dc - R)) * Math.cos(66 * D), C[1] + (R + 0.45 * (Dc - R)) * Math.sin(66 * D), 0);
+          ctx.fillStyle = `rgba(125, 211, 252, ${0.85 * planeA})`;
+          ctx.fillText('equatorial plane: all motion stays here', le[0], le[1]);
+        }
+        ctx.restore();
+      }
+
+      function addBoxPolys(polys, x0, x1, y0, y1, z0, z1, fills, stroke, lw) {
+        const v = [
+          [x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0],
+          [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]
+        ];
+        const defs = [
+          { idx: [0, 3, 2, 1], f: fills.back },
+          { idx: [4, 5, 6, 7], f: fills.front },
+          { idx: [0, 1, 5, 4], f: fills.bottom },
+          { idx: [3, 7, 6, 2], f: fills.top },
+          { idx: [0, 4, 7, 3], f: fills.left },
+          { idx: [1, 2, 6, 5], f: fills.right }
+        ];
+        defs.forEach(d => {
+          polys.push({ pts: d.idx.map(i => v[i]), fill: d.f, stroke, lw: lw || 1.0 });
+        });
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, lw) {
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        const head = 8;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(ang - 0.38), y2 - head * Math.sin(ang - 0.38));
+        ctx.lineTo(x2 - head * Math.cos(ang + 0.38), y2 - head * Math.sin(ang + 0.38));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function renderScene() {
+        const { ctx, w, h } = fitCanvas(el.c3d);
+        ctx.clearRect(0, 0, w, h);
+
+        // 1. Starfield
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.32)';
+        for (let i = 0; i < 42; i++) {
+          const sx = ((i * 193 + 29) % 100) * 0.01 * w;
+          const sy = ((i * 89 + 13) % 68) * 0.01 * h;
+          const sz = i % 5 === 0 ? 1.8 : 1.1;
+          ctx.fillRect(sx, sy, sz, sz);
+        }
+
+        // 2. Convex Earth geometry (circle center far below canvas bottom)
+        const satX = w * 0.5;
+        const satY = h * 0.34;
+        const earthR = Math.max(w * 5, h * 7);   // drawn nearly flat (flat-Earth approximation)
+        const earthCX = satX;
+        const earthCY = h + earthR - 85;
+        // Camera tilt applies to the whole equatorial plane, not just the satellite.
+        // Linearized at the satellite, worldToCam + project3D map a point (x, y, 0) as
+        //   dX' = cos(yaw) dX,   dY' = cos(pitch) dY - sin(yaw) sin(pitch) dX
+        drawGlobe(ctx, w, h, satX, satY, earthCX, earthCY, earthR);
+        // text inside the tilted plane: map the anchor through the camera, then draw it upright
+        const pa = Math.cos(sim.camYaw), pb = -Math.sin(sim.camYaw) * Math.sin(sim.camPitch), pd = Math.cos(sim.camPitch);
+        const planeText = (txt, x, y, dy) => {
+          const X = satX + pa * (x - satX), Y = satY + pb * (x - satX) + pd * (y - satY);
+          ctx.save(); ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+          ctx.fillText(txt, X, Y + dy); ctx.restore();
+        };
+        ctx.save();
+        ctx.translate(satX, satY);
+        ctx.transform(Math.cos(sim.camYaw), -Math.sin(sim.camYaw) * Math.sin(sim.camPitch), 0, Math.cos(sim.camPitch), 0, 0);
+        ctx.translate(-satX, -satY);
+
+        // Visual angle exaggeration so micro-radian GEO angles are crystal clear
+        const ref = getThetaRef();
+        const refMag = Math.max(Math.abs(ref), thetaRefOf(10));
+        const visScale = clamp(0.36 / refMag, 12, 2200);
+        const visTheta = clamp(sim.theta * visScale, -0.58, 0.58);
+        const visRef = clamp(ref * visScale, -0.58, 0.58);
+        const visPeak = clamp(sim.peakTheta * visScale, -0.58, 0.58);
+
+        // Exact ray-circle intersections on convex Earth surface
+        // Sign convention: ang = 0 -> straight down (0, +1); ang > 0 -> swings right (+sin, +cos)
+        const hitBeam = intersectRayCircle(satX, satY, Math.sin(visTheta), Math.cos(visTheta), earthCX, earthCY, earthR);
+        const hitRef  = intersectRayCircle(satX, satY, Math.sin(visRef), Math.cos(visRef), earthCX, earthCY, earthR);
+        const hitPeak = intersectRayCircle(satX, satY, Math.sin(visPeak), Math.cos(visPeak), earthCX, earthCY, earthR);
+
+        // 3. Overshoot Peak Trail & Marker on Earth's Surface (violet)
+        const hasOvershoot = (ref > 0 && sim.peakTheta > ref * 1.002) || (ref < 0 && sim.peakTheta < ref * 1.002);
+        if (hasOvershoot) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(167, 139, 250, 0.75)';
+          ctx.setLineDash([3, 3]);
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(satX, satY);
+          ctx.lineTo(hitPeak.x, hitPeak.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#a78bfa';
+          ctx.beginPath();
+          ctx.arc(hitPeak.x, hitPeak.y, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = 'bold 9.5px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          planeText('PEAK', hitPeak.x, hitPeak.y, -9);
+          ctx.restore();
+        }
+
+        // 4. Shaded Error Arc between Actual Beam and Target LOS (red)
+        if (Math.abs(visRef - visTheta) > 0.003) {
+          const arcR = 92;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(satX, satY);
+          const steps = 16;
+          for (let i = 0; i <= steps; i++) {
+            const a = visTheta + (i / steps) * (visRef - visTheta);
+            ctx.lineTo(satX + Math.sin(a) * arcR, satY + Math.cos(a) * arcR);
+          }
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(248, 113, 113, 0.25)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(248, 113, 113, 0.88)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const a = visTheta + (i / steps) * (visRef - visTheta);
+            const px = satX + Math.sin(a) * arcR;
+            const py = satY + Math.cos(a) * arcR;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 5. Actual Pointing Beam & Translucent FOV Cone (gold/amber)
+        const coneL = intersectRayCircle(satX, satY, Math.sin(visTheta - 0.036), Math.cos(visTheta - 0.036), earthCX, earthCY, earthR);
+        const coneR = intersectRayCircle(satX, satY, Math.sin(visTheta + 0.036), Math.cos(visTheta + 0.036), earthCX, earthCY, earthR);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(satX, satY);
+        ctx.lineTo(coneL.x, coneL.y);
+        ctx.lineTo(coneR.x, coneR.y);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.20)';
+        ctx.fill();
+
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(satX, satY);
+        ctx.lineTo(hitBeam.x, hitBeam.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // 6. Dashed Target LOS & Target Dot on Earth Surface (cyan)
+        ctx.save();
+        ctx.strokeStyle = '#22d3ee';
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(satX, satY);
+        ctx.lineTo(hitRef.x, hitRef.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Target dot
+        ctx.fillStyle = '#22d3ee';
+        ctx.beginPath();
+        ctx.arc(hitRef.x, hitRef.y, 5.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#070d19';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Actual beam impact dot (lands pixel-for-pixel on TARGET when theta === theta_ref)
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(hitBeam.x, hitBeam.y, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = 'bold 10px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#67e8f9';
+        planeText('TARGET', hitRef.x, hitRef.y, 16);
+        ctx.restore();
+
+        ctx.restore();   // end of tilted planar layer
+
+        // 7. Build 3D Satellite Geometry (Painter's Algorithm Depth Sort)
+        // Strict 2D XY-plane rotation about Z-axis using EXACT SAME visTheta sign
+        const focal = Math.min(w, h) * 0.24;
+        const polys = [];
+
+        // Solar panel connecting struts
+        const strutColors = {
+          front: '#94a3b8', back: '#475569', top: '#cbd5e1', bottom: '#334155', left: '#64748b', right: '#64748b'
+        };
+        addBoxPolys(polys, -0.60, -0.36, -0.04, 0.04, -0.04, 0.04, strutColors, '#1e293b', 0.9);
+        addBoxPolys(polys, 0.36, 0.60, -0.04, 0.04, -0.04, 0.04, strutColors, '#1e293b', 0.9);
+
+        // Deep-blue photovoltaic solar panel wings (Left & Right)
+        const panelColors = {
+          front: '#1d4ed8', back: '#172554', top: '#2563eb', bottom: '#1e3a8a', left: '#3b82f6', right: '#1e40af'
+        };
+        addBoxPolys(polys, -1.78, -0.60, -0.03, 0.03, -0.30, 0.30, panelColors, '#93c5fd', 1.0);
+        addBoxPolys(polys, 0.60, 1.78, -0.03, 0.03, -0.30, 0.30, panelColors, '#93c5fd', 1.0);
+
+        // Photovoltaic grid lines on top/bottom of solar panels
+        for (let g = 1; g <= 3; g++) {
+          const gxL = -0.60 - g * (1.18 / 4);
+          const gxR = 0.60 + g * (1.18 / 4);
+          polys.push({ type: 'line', pts: [[gxL, 0.032, -0.29], [gxL, 0.032, 0.29]], stroke: 'rgba(147,197,253,0.45)', lw: 0.9 });
+          polys.push({ type: 'line', pts: [[gxR, 0.032, -0.29], [gxR, 0.032, 0.29]], stroke: 'rgba(147,197,253,0.45)', lw: 0.9 });
+        }
+
+        // Nadir-pointing parabolic dish on body -Y face (rotates directly with visTheta)
+        const dishColors = {
+          front: '#e2e8f0', back: '#64748b', top: '#cbd5e1', bottom: '#f8fafc', left: '#94a3b8', right: '#cbd5e1'
+        };
+        addBoxPolys(polys, -0.06, 0.06, -0.34, -0.26, -0.06, 0.06, strutColors, '#334155', 0.9);
+        addBoxPolys(polys, -0.20, 0.20, -0.42, -0.34, -0.20, 0.20, dishColors, '#475569', 1.0);
+
+        // REAL 3D MECHANICAL REACTION WHEEL INSIDE THE TRANSPARENT BUS (aligned with Z-axis)
+        const satRatio = params.satOn ? Math.abs(sim.tauW) / params.tauMax : 0;
+        const rwRimColor = (sim.isSat || satRatio >= 0.995) ? '#f87171' : (satRatio >= 0.70 ? '#f59e0b' : '#38bdf8');
+        const rwRimDark  = (sim.isSat || satRatio >= 0.995) ? '#991b1b' : (satRatio >= 0.70 ? '#92400e' : '#0369a1');
+        const rwR = 0.20;
+        const rwInner = 0.145;
+        const rwZ = 0.055;
+        const rwSegs = 16;
+
+        // Flywheel outer rim segments + front/back rings
+        for (let i = 0; i < rwSegs; i++) {
+          const a0 = sim.wheelAngle + (i / rwSegs) * Math.PI * 2;
+          const a1 = sim.wheelAngle + ((i + 1) / rwSegs) * Math.PI * 2;
+          const c0 = Math.cos(a0), s0 = Math.sin(a0);
+          const c1 = Math.cos(a1), s1 = Math.sin(a1);
+          // Outer cylindrical wall of flywheel
+          polys.push({
+            pts: [[rwR*c0, rwR*s0, -rwZ], [rwR*c1, rwR*s1, -rwZ], [rwR*c1, rwR*s1, rwZ], [rwR*c0, rwR*s0, rwZ]],
+            fill: rwRimDark, stroke: rwRimColor, lw: 0.7
+          });
+          // Front ring face
+          polys.push({
+            pts: [[rwInner*c0, rwInner*s0, rwZ], [rwR*c0, rwR*s0, rwZ], [rwR*c1, rwR*s1, rwZ], [rwInner*c1, rwInner*s1, rwZ]],
+            fill: rwRimColor, stroke: '#0f172a', lw: 0.6
+          });
+        }
+
+        // Fast wheels blur like a real flywheel: past ~300 rpm the spokes fade into a disc
+        const wheelRpm = sim.hw / CONST.J_W * 60 / (2 * Math.PI);
+        const wheelBlur = clamp((Math.abs(wheelRpm) - 300) / 900, 0, 1);
+        if (wheelBlur > 0) {
+          const disc = [];
+          for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; disc.push([rwInner * Math.cos(a), rwInner * Math.sin(a), 0.021]); }
+          polys.push({ pts: disc, fill: `rgba(226, 232, 240, ${0.45 * wheelBlur})`, stroke: `rgba(251, 191, 36, ${0.6 * wheelBlur})`, lw: 0.8 });
+        }
+
+        // 6 Rotating Radial Spokes inside the flywheel
+        for (let s = 0; s < 6; s++) {
+          const a = sim.wheelAngle + (s / 6) * Math.PI * 2;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          const px = -sa * 0.016, py = ca * 0.016;
+          polys.push({
+            pts: [
+              [px, py, 0.02],
+              [rwInner * ca + px, rwInner * sa + py, 0.02],
+              [rwInner * ca - px, rwInner * sa - py, 0.02],
+              [-px, -py, 0.02]
+            ],
+            fill: s === 0 ? `rgba(251, 191, 36, ${1 - 0.85 * wheelBlur})` : `rgba(203, 213, 225, ${1 - 0.85 * wheelBlur})`, stroke: `rgba(51, 65, 85, ${1 - 0.8 * wheelBlur})`, lw: 0.7   // one amber spoke shows the spin
+          });
+        }
+
+        // Central metallic motor hub
+        addBoxPolys(polys, -0.048, 0.048, -0.048, 0.048, -0.09, 0.09, {
+          front: '#f8fafc', back: '#475569', top: '#e2e8f0', bottom: '#64748b', left: '#94a3b8', right: '#cbd5e1'
+        }, '#1e293b', 0.8);
+
+        // SEMI-TRANSPARENT CUTAWAY GLASS SATELLITE BUS (alpha ~0.22 + crisp metallic wireframe)
+        const glassFills = {
+          front:  'rgba(148, 163, 184, 0.16)',
+          back:   'rgba(51, 65, 85, 0.24)',
+          top:    'rgba(226, 232, 240, 0.24)',
+          bottom: 'rgba(100, 116, 139, 0.22)',
+          left:   'rgba(148, 163, 184, 0.20)',
+          right:  'rgba(100, 116, 139, 0.20)'
+        };
+        addBoxPolys(polys, -0.36, 0.36, -0.26, 0.26, -0.26, 0.26, glassFills, 'rgba(203, 213, 225, 0.78)', 1.25);
+
+        // Transform all 3D primitives: 1) STRICT 2D rotZ(visTheta)  2) Camera tilt  3) Depth sort
+        const projected = polys.map(item => {
+          const camPts = item.pts.map(p => worldToCam(rotZ(p, visTheta)));
+          const avgZ = camPts.reduce((acc, cp) => acc + cp[2], 0) / camPts.length;
+          return {
+            type: item.type || 'poly',
+            pts2D: camPts.map(cp => project3D(cp, satX, satY, focal)),
+            avgZ,
+            fill: item.fill,
+            stroke: item.stroke,
+            lw: item.lw
+          };
+        });
+
+        projected.sort((a, b) => a.avgZ - b.avgZ);
+
+        projected.forEach(item => {
+          ctx.beginPath();
+          ctx.moveTo(item.pts2D[0].x, item.pts2D[0].y);
+          for (let i = 1; i < item.pts2D.length; i++) ctx.lineTo(item.pts2D[i].x, item.pts2D[i].y);
+          if (item.type === 'poly') {
+            ctx.closePath();
+            ctx.fillStyle = item.fill;
+            ctx.fill();
+          }
+          ctx.strokeStyle = item.stroke;
+          ctx.lineWidth = item.lw;
+          ctx.stroke();
+        });
+
+        // 8. Sunlight on the solar panels (source of the solar radiation torque).
+        //    Rays are fixed in the inertial frame and arrive at incidence angle psi = w0 t + psi0.
+        //    Per the report: 85% absorbed, 15% reflected specularly (beta = 1, gamma = 0.15),
+        //    so the reflected rays leave at the mirror angle and are drawn much fainter.
+        const tauNow = srpTorque(sim.t);
+        if (params.srpOn) {   // draw sunlight even if r = 0 makes the torque zero
+          const psiDeg = rad2deg(CONST.W0 * sim.t) + params.psi0;
+          const a = ((((psiDeg + 90) % 180) + 180) % 180 - 90) * Math.PI / 180;  // tilt from panel normal
+          const d = [-Math.sin(a), -Math.cos(a), 0];                              // incoming direction (sun up and to the right)
+          const n = rotZ([0, 1, 0], visTheta);                                    // panel normal (front face)
+          const dn = d[0] * n[0] + d[1] * n[1];
+          const rf = [d[0] - 2 * dn * n[0], d[1] - 2 * dn * n[1], 0];             // specular reflection
+          const Lw = 1.05, Lr = 0.9;
+          const P = (wp) => project3D(worldToCam(wp), satX, satY, focal);
+          const phase = (performance.now() / 1000) * 34;                           // dash travel (px)
+          const xs = [-1.66, -1.36, -1.06, -0.76, 0.76, 1.06, 1.36, 1.66];
+          ctx.save();
+          ctx.lineCap = 'round';
+          xs.forEach((x) => {
+            const hit = rotZ([x, 0.03, 0], visTheta);
+            const pa = P([hit[0] - d[0] * Lw, hit[1] - d[1] * Lw, hit[2]]);
+            const pb = P(hit);
+            const pr = P([hit[0] + rf[0] * Lr, hit[1] + rf[1] * Lr, hit[2]]);
+            // faint continuous beam
+            const g = ctx.createLinearGradient(pa.x, pa.y, pb.x, pb.y);
+            g.addColorStop(0, 'rgba(253, 224, 71, 0)');
+            g.addColorStop(1, 'rgba(253, 224, 71, 0.28)');
+            ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.setLineDash([]);
+            ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+            // photons travelling down toward the panel
+            const g2 = ctx.createLinearGradient(pa.x, pa.y, pb.x, pb.y);
+            g2.addColorStop(0, 'rgba(254, 240, 138, 0)');
+            g2.addColorStop(0.4, 'rgba(254, 240, 138, 0.7)');
+            g2.addColorStop(1, 'rgba(254, 240, 138, 1)');
+            ctx.strokeStyle = g2; ctx.lineWidth = 2; ctx.setLineDash([6, 12]); ctx.lineDashOffset = -phase;
+            ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+            // reflected 15%, leaving at the mirror angle
+            const g3 = ctx.createLinearGradient(pb.x, pb.y, pr.x, pr.y);
+            g3.addColorStop(0, 'rgba(254, 240, 138, 0.8)');
+            g3.addColorStop(1, 'rgba(254, 240, 138, 0)');
+            ctx.strokeStyle = g3; ctx.lineWidth = 1.4; ctx.setLineDash([4, 10]); ctx.lineDashOffset = -phase;
+            ctx.beginPath(); ctx.moveTo(pb.x, pb.y); ctx.lineTo(pr.x, pr.y); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = 'rgba(254, 240, 138, 0.95)';
+            ctx.beginPath(); ctx.arc(pb.x, pb.y, 1.8, 0, Math.PI * 2); ctx.fill();
+          });
+          // the sun, up-beam from the satellite
+          const c0 = rotZ([0, 0.03, 0], visTheta);
+          const sc = P([c0[0] - d[0] * (Lw + 0.22), c0[1] - d[1] * (Lw + 0.22), 0]);
+          const sx = clamp(sc.x, 30, w - 30), sy = clamp(sc.y, 26, h - 26);
+          const pulse = 1 + 0.06 * Math.sin(performance.now() / 600);
+          const glow = ctx.createRadialGradient(sx, sy, 2, sx, sy, 26 * pulse);
+          glow.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
+          glow.addColorStop(0.35, 'rgba(250, 204, 21, 0.45)');
+          glow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+          ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(sx, sy, 26 * pulse, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI * 2); ctx.fill();
+          // label
+          const lines = [['Sunlight (SRP)', 'bold 10px ui-monospace, monospace', '#fde68a'],
+                         ['85% absorbed · 15% reflected', '10px ui-monospace, monospace', '#fcd34d'],
+                         [`τd = ${(tauNow * 1e6).toFixed(1)} µN·m · ψ = ${psiDeg.toFixed(1)}°`, '10px ui-monospace, monospace', '#fcd34d']];
+          let tw = 0; lines.forEach(L => { ctx.font = L[1]; tw = Math.max(tw, ctx.measureText(L[0]).width); });
+          const right = sx + 36 + tw + 8 < w;
+          ctx.textAlign = right ? 'left' : 'right';
+          const lx = right ? sx + 36 : sx - 36, ly = sy - 10;
+          ctx.fillStyle = 'rgba(7, 13, 25, 0.75)';
+          ctx.fillRect(right ? lx - 6 : lx - tw - 6, ly - 12, tw + 12, 44);
+          lines.forEach((L, i) => { ctx.font = L[1]; ctx.fillStyle = L[2]; ctx.fillText(L[0], lx, ly + i * 13); });
+          ctx.restore();
+        }
+
+        // 9. Honest display notes: magnification factor, and an off-scale flag past the drawing cap
+        ctx.save();
+        ctx.font = '10px ui-monospace, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.9)';
+        ctx.fillText(`Angles drawn ×${Math.round(visScale).toLocaleString()} (true values in readouts)`, 12, h - 14);
+        if (Math.abs(sim.theta * visScale) > 0.58) {
+          ctx.font = 'bold 10px ui-monospace, monospace';
+          ctx.fillStyle = '#fca5a5';
+          ctx.textAlign = 'center';
+          ctx.fillText(`θ OFF SCALE (true θ = ${rad2deg(sim.theta).toFixed(3)}°)`, satX, satY + 92);
+        }
+        ctx.restore();
+      }
+      /* =====================================================================
+         7. SYNCHRONIZED LIVE TELEMETRY PLOTS
+         ===================================================================== */
+      function niceStep(range, target) {
+        const raw = range / target, e = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / e;
+        return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * e;
+      }
+      function niceRange(lo, hi) {
+        if (!isFinite(lo) || !isFinite(hi)) { lo = -1; hi = 1; }
+        if (Math.abs(hi - lo) < 1e-12) { const d = Math.abs(hi) * 0.1 || 1e-3; lo -= d; hi += d; }
+        const m = (hi - lo) * 0.1; lo -= m; hi += m;
+        const st = niceStep(hi - lo, 4);
+        return { lo: Math.floor(lo / st) * st, hi: Math.ceil(hi / st) * st, st };
+      }
+      function tickTxt(v, st) {
+        const d = Math.max(0, Math.min(6, -Math.floor(Math.log10(st) + 1e-9)));
+        const s = (Math.abs(v) < st * 1e-6 ? 0 : v).toFixed(d);
+        return s;
+      }
+
+      // Plot with a left axis and an optional right axis (different units never share an axis)
+      function drawLivePlot(canvas, cfg) {
+        const { ctx, w, h } = fitCanvas(canvas);
+        const hasR = cfg.right && cfg.right.length > 0;
+        const pad = { l: 52, r: hasR ? 56 : 14, t: 12, b: 24 };
+        const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#091120';
+        ctx.fillRect(0, 0, w, h);
+
+        const hist = sim.history;
+        if (hist.length < 1) return;
+        const tStart = 0, tEnd = CONST.T_END;
+
+        const rangeOf = (list, extra) => {
+          let lo = Infinity, hi = -Infinity;
+          list.forEach(s => hist.forEach(p => { const v = s.get(p); if (isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }));
+          (extra || []).forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); });
+          return niceRange(lo, hi);
+        };
+        const L = rangeOf(cfg.left, cfg.includeLeft);
+        const R = hasR ? rangeOf(cfg.right, cfg.includeRight) : null;
+
+        const mapX = (t) => pad.l + ((t - tStart) / (tEnd - tStart)) * pw;
+        const mapY = (v, A) => pad.t + ph - ((v - A.lo) / (A.hi - A.lo)) * ph;
+
+        ctx.lineWidth = 1;
+        ctx.font = '10px ui-monospace, monospace';
+        // horizontal grid from the left axis
+        for (let v = L.lo; v <= L.hi + L.st * 1e-6; v += L.st) {
+          const y = Math.round(mapY(v, L)) + 0.5;
+          ctx.strokeStyle = 'rgba(51, 72, 107, 0.45)';
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = cfg.leftColor || '#94a3b8'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+          ctx.fillText(tickTxt(v, L.st), pad.l - 6, y);
+        }
+        if (R) {
+          for (let v = R.lo; v <= R.hi + R.st * 1e-6; v += R.st) {
+            const y = mapY(v, R);
+            ctx.fillStyle = cfg.rightColor || '#94a3b8'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText(tickTxt(v, R.st), w - pad.r + 6, y);
+          }
+        }
+        for (let tv = 0; tv <= tEnd + 1e-6; tv += 5) {
+          const x = Math.round(mapX(tv)) + 0.5;
+          ctx.strokeStyle = 'rgba(51, 72, 107, 0.45)';
+          ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke();
+          ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+          ctx.fillText(`${tv}s`, x, h - pad.b + 5);
+        }
+        // axis unit captions
+        ctx.save();
+        ctx.font = '9.5px ui-monospace, monospace';
+        ctx.fillStyle = cfg.leftColor || '#94a3b8'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        ctx.fillText(cfg.leftUnit, pad.l + 4, pad.t + 3);
+        if (R) { ctx.fillStyle = cfg.rightColor || '#94a3b8'; ctx.textAlign = 'right'; ctx.fillText(cfg.rightUnit, w - pad.r - 4, pad.t + 3); }
+        ctx.restore();
+
+        // zero line
+        if (L.lo < 0 && L.hi > 0) {
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+          ctx.beginPath(); ctx.moveTo(pad.l, mapY(0, L)); ctx.lineTo(w - pad.r, mapY(0, L)); ctx.stroke();
+        }
+        if (cfg.band) {
+          ctx.fillStyle = 'rgba(34, 211, 238, 0.07)';
+          const y1 = mapY(cfg.band[1], L), y0 = mapY(cfg.band[0], L);
+          ctx.fillRect(pad.l, y1, pw, y0 - y1);
+        }
+        if (R) (cfg.hLinesRight || []).forEach(hl => {
+          if (hl.v < R.lo || hl.v > R.hi) return;
+          const y = mapY(hl.v, R);
+          ctx.save(); ctx.strokeStyle = hl.color; ctx.setLineDash([2, 4]); ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke(); ctx.restore();
+        });
+        (cfg.hLines || []).forEach(hl => {
+          const y = mapY(hl.v, L);
+          ctx.save(); ctx.strokeStyle = hl.color; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke(); ctx.restore();
+        });
+
+        ctx.save();
+        ctx.beginPath(); ctx.rect(pad.l, pad.t, pw, ph); ctx.clip();
+        const drawSeries = (s, A) => {
+          ctx.save();
+          ctx.strokeStyle = s.color; ctx.lineWidth = s.width || 1.8;
+          if (s.dash) ctx.setLineDash(s.dash);
+          ctx.beginPath();
+          let started = false;
+          for (let i = 0; i < hist.length; i++) {
+            const v = s.get(hist[i]); if (!isFinite(v)) continue;
+            const x = mapX(hist[i].t), y = mapY(v, A);
+            if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+          }
+          ctx.stroke(); ctx.restore();
+        };
+        if (R) cfg.right.forEach(s => drawSeries(s, R));
+        cfg.left.forEach(s => drawSeries(s, L));
+        ctx.restore();
+      }
+
+      function renderPlots() {
+        const ref = getThetaRef();
+        let maxErr = 0;
+        sim.history.forEach(p => { if (isFinite(p.errKm)) maxErr = Math.max(maxErr, Math.abs(p.errKm)); });
+        const errScale = maxErr >= 1 ? 1 : 1000;          // km, or m for small sweeps
+        el.errUnit.textContent = errScale === 1 ? 'km' : 'm';
+
+        drawLivePlot(el.cTheta, {
+          left: [
+            { get: p => rad2deg(p.ref) * 1000, color: '#22d3ee', width: 1.5, dash: [5, 4] },
+            { get: p => rad2deg(p.theta) * 1000, color: '#f59e0b', width: 2.1 }
+          ],
+          right: [{ get: p => p.errKm * errScale, color: 'rgba(248,113,113,0.8)', width: 1.3 }],
+          includeLeft: [0],
+          includeRight: [0],
+          band: [rad2deg(ref) * 1000 * 0.98, rad2deg(ref) * 1000 * 1.02],
+          leftUnit: 'mdeg', rightUnit: errScale === 1 ? 'km' : 'm',
+          leftColor: '#fbbf24', rightColor: '#fca5a5'
+        });
+
+        drawLivePlot(el.cRw, {
+          left: [{ get: p => p.tauW, color: '#38bdf8', width: 1.9 }],
+          right: [{ get: p => p.hw, color: '#a78bfa', width: 1.6 }],
+          includeLeft: params.satOn ? [params.tauMax, -params.tauMax, 0] : [0],
+          includeRight: (() => { let m = 0; sim.history.forEach(p => { m = Math.max(m, Math.abs(p.hw)); }); return m > 0.7 * H_MAX ? [Math.sign(sim.hw || 1) * H_MAX] : []; })(),
+          hLinesRight: [{ v: H_MAX, color: 'rgba(167, 139, 250, 0.7)' }, { v: -H_MAX, color: 'rgba(167, 139, 250, 0.7)' }],
+          hLines: params.satOn ? [
+            { v: params.tauMax, color: 'rgba(248,113,113,0.72)' },
+            { v: -params.tauMax, color: 'rgba(248,113,113,0.72)' }
+          ] : [],
+          leftUnit: 'N·m', rightUnit: 'N·m·s',
+          leftColor: '#7dd3fc', rightColor: '#c4b5fd'
+        });
+      }
+
+      /* =====================================================================
+         8. PRESETS & CONTROLS WIRING
+         ===================================================================== */
+      const presetBtns = [el.preNom, el.preStd, el.preUnder, el.preSat, el.preInertia, el.preWheel];
+      function setPresetActive(btn) {
+        presetBtns.forEach(b => b.classList.remove('sat-sb-btn-active'));
+        if (btn) btn.classList.add('sat-sb-btn-active');
+      }
+
+      const REPORT = { mode: 'internal', kp: 14750, ki: 3750, kd: 19500, sweepKm: 10, jMismatchPct: 0,
+                       satOn: false, tauMax: 1.0, srpOn: true, area: 30, rcp: 0.5, psi0: 30, w0rpm: 0 };
+      const PRESETS = {
+        nominal:  {},
+        standard: { mode: 'standard' },
+        // zeta = 0.4 with the same wn = 0.5 and p = 3: Kp = J(2 zeta wn p + wn^2), Kd = J(p + 2 zeta wn)
+        under:    { kp: 7250, kd: 17000 },
+        sat:      { sweepKm: 50, satOn: true, tauMax: 0.25 },
+        inertia:  { jMismatchPct: 30 },
+        // wheel already at 5700 rpm (~5 orbits of solar torque); a -60 km slew pushes it past 6000 rpm
+        wheel:    { w0rpm: 5700, sweepKm: -60 }
+      };
+
+      function syncInputs() {
+        el.inKp.value = params.kp; el.inKi.value = params.ki; el.inKd.value = params.kd;
+        el.inSweep.value = params.sweepKm; el.inTaumax.value = params.tauMax; el.inJmis.value = params.jMismatchPct;
+        el.inW0.value = params.w0rpm; el.inArea.value = params.area; el.inRcp.value = params.rcp; el.inPsi0.value = params.psi0;
+      }
+      function restart() {
+        syncParamLabels();
+        resetSim();
+        sim.playing = true;
+        el.btnPlay.textContent = 'Pause';
+      }
+      function applyPreset(name, btn) {
+        setPresetActive(btn);
+        Object.assign(params, REPORT, PRESETS[name]);
+        syncInputs();
+        restart();
+      }
+
+      el.preNom.addEventListener('click', () => applyPreset('nominal', el.preNom));
+      el.preStd.addEventListener('click', () => applyPreset('standard', el.preStd));
+      el.preUnder.addEventListener('click', () => applyPreset('under', el.preUnder));
+      el.preSat.addEventListener('click', () => applyPreset('sat', el.preSat));
+      el.preInertia.addEventListener('click', () => applyPreset('inertia', el.preInertia));
+      el.preWheel.addEventListener('click', () => applyPreset('wheel', el.preWheel));
+
+      const toggle = (btn, key, val) => btn.addEventListener('click', () => {
+        if (params[key] === val) return;
+        params[key] = val; setPresetActive(null); restart();
+      });
+      toggle(el.modeInt, 'mode', 'internal');
+      toggle(el.modeStd, 'mode', 'standard');
+      toggle(el.satOff, 'satOn', false);
+      toggle(el.satOnBtn, 'satOn', true);
+      toggle(el.srpOnBtn, 'srpOn', true);
+      toggle(el.srpOffBtn, 'srpOn', false);
+
+      [
+        [el.inKp, 'kp'], [el.inKi, 'ki'], [el.inKd, 'kd'], [el.inSweep, 'sweepKm'],
+        [el.inTaumax, 'tauMax'], [el.inJmis, 'jMismatchPct'],
+        [el.inW0, 'w0rpm'], [el.inArea, 'area'], [el.inRcp, 'rcp'], [el.inPsi0, 'psi0']
+      ].forEach(([inp, key]) => {
+        inp.addEventListener('input', () => {
+          params[key] = parseFloat(inp.value);
+          setPresetActive(null);
+          restart();   // every change replays the step so the metrics stay meaningful
+        });
+      });
+
+      el.btnPlay.addEventListener('click', () => {
+        if (!sim.playing && sim.t >= CONST.T_END) { restart(); return; }
+        sim.playing = !sim.playing;
+        el.btnPlay.textContent = sim.playing ? 'Pause' : 'Play';
+      });
+      el.btnReset.addEventListener('click', restart);
+
+      document.querySelectorAll('.sat-sb-model-tabs button').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('.sat-sb-model-tabs button').forEach(x => x.classList.toggle('is-active', x === b));
+        document.querySelectorAll('.sat-sb-model-body section').forEach(s => s.classList.toggle('is-active', s.dataset.sec === b.dataset.tab));
+      }));
+
+      // open a model tab directly with #assume, #ode, #srp or #gains
+      const hashTab = document.querySelector(`.sat-sb-model-tabs button[data-tab="${location.hash.slice(1)}"]`);
+      if (hashTab) hashTab.click();
+
+      window.__sat = { params, sim, stepRK4, resetSim, updateMetricsUI, renderScene, renderPlots, thetaRefOf, groundOf, srpTorque, cubicRoots, CONST };
+
+      // Camera-only drag (clamped to ±18 deg yaw / ±12 deg pitch)
+      const MAX_YAW = 18 * (Math.PI / 180);
+      const MAX_PITCH = 35 * (Math.PI / 180);   // 0 = straight down Earth's axis, 35 deg = looking across the orbital plane
+      let dragging = false, lx = 0, ly = 0;
+
+      const startDrag = (x, y) => { dragging = true; lx = x; ly = y; };
+      const moveDrag = (x, y) => {
+        if (!dragging) return;
+        sim.camYaw = ((sim.camYaw + (x - lx) * 0.006 + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;   // full turn allowed
+        sim.camPitch = clamp(sim.camPitch + (y - ly) * 0.005, 0.02, MAX_PITCH);
+        lx = x; ly = y;
+        renderScene();
+      };
+      const endDrag = () => { dragging = false; };
+
+      el.c3d.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+      el.c3d.addEventListener('touchstart', e => {
+        if (e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      el.c3d.addEventListener('touchmove', e => {
+        if (dragging && e.touches[0]) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', endDrag);
+
+      window.addEventListener('resize', () => {
+        renderScene();
+        renderPlots();
+      });
+
+      /* =====================================================================
+         9. ANIMATION LOOP (REAL-TIME FIXED-STEP ACCUMULATOR)
+         ===================================================================== */
+      let lastFrameTs = null;
+      let accum = 0;
+
+      function loop(ts) {
+        if (lastFrameTs === null) lastFrameTs = ts;
+        const dtFrame = Math.min((ts - lastFrameTs) / 1000, 0.05);
+        lastFrameTs = ts;
+
+        if (sim.playing) {
+          accum += dtFrame;
+          while (accum >= CONST.DT && sim.t < CONST.T_END - 1e-9 && !sim.diverged) {
+            stepRK4();
+            accum -= CONST.DT;
+          }
+          updateMetricsUI();
+          renderScene();
+          renderPlots();
+          if (sim.t >= CONST.T_END) { sim.playing = false; el.btnPlay.textContent = 'Replay'; }
+        } else {
+          renderScene();   // keep the sunlight animating while paused or finished
+        }
+        requestAnimationFrame(loop);
+      }
+
+      window.onload = function () {
+        syncParamLabels();
+        resetSim();
+        requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -5,7 +5,6 @@ description: Dissection of a keg fan and the fluid mechanics behind how it works
 permalink: /projects/fluid-mechanical-dissection/
 image: /assets/images/FluidMechDissection/keg_fan.svg
 hide_header_image: true
-technologies: [TBD]
 coursework_date: 2026-11-02
 ---
 

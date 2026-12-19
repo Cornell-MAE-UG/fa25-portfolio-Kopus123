@@ -11,7 +11,9 @@ layout: default
 
 {{ content }}
 
+{% if page.technologies %}
 <p><strong>Technologies Used</strong>: {{ page.technologies | join: ", " }}</p>
+{% endif %}
 
 {% if page.path contains 'FEA' %}
   {% assign back_link = '/analysis/fea/' %}

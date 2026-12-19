@@ -18,6 +18,14 @@ cover: true
 
 <div>
 
+  <h3>Interactive 3D Model</h3>
+  <div style="position: relative; width: 100%; aspect-ratio: 16 / 10; margin: 1rem 0 0.5rem; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #e9eef0;">
+    <iframe src="https://cornell5062.autodesk360.com/shares/public/SH0b002QT4f665d759cfb447339472049309?mode=embed" title="Rocket engine full assembly, interactive 3D model" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <p class="fig-caption">Drag to orbit, scroll to zoom. Viewer by Autodesk Fusion.</p>
+
+  <hr>
+
   <h3>1. Mechanical Fastening & Sealing Architecture</h3>
   <p>
     The integration of the combustion chamber and the injector was designed to safely contain operating inlet pressures exceeding 500 psi while preventing the premature mixing of cryogenic LOX and ambient RP-1.
